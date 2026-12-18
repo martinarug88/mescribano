@@ -2,155 +2,64 @@
    SCRIPT.JS — Portfolio Martina Escribano
    Todo el JavaScript de la web, por partes:
    1. Datos de proyectos  2. Funciones comunes  3. Carrusel (Home)
-   4. Trituradora (About)  5. Explora y detalle de proyecto
+   4. Trituradora (Sobre mí)  5. Explora y detalle de proyecto
    Cada parte solo se activa en la página donde está su sección.
    ========================================================================= */
 
-
 /* #########################################################################
    1. DATOS DE PROYECTOS
+   Todo lo que cambia entre proyectos está aquí: nombres, categorías, año,
+   textos e imágenes. El carrusel, Explora y el detalle leen de esta lista.
+
+   Imágenes: escribe el nombre del archivo entre comillas, por ejemplo
+   "bucle-01.jpg" (súbelo a la misma carpeta). Si lo dejas vacío ("") se ve
+   un hueco gris provisional.
+
+   portada          → imagen del carrusel y de Explora
+   formatoPortada   → proporción de la portada en Explora (ancho/alto)
+   imagenes[0]      → imagen principal del detalle (horizontal)
+   imagenes[1..3]   → los tres carteles (también pasan en el carrusel)
+   concepto[0..1]   → los dos textos de «Concepto»
    ######################################################################### */
-
-/* =========================================================================
-   DATOS DE PROYECTOS
-   -------------------------------------------------------------------------
-   Todo lo que cambia entre proyectos está aquí: nombres, categorías,
-   textos e imágenes. El carrusel de la Home, la galería "Explora" y las
-   páginas de detalle leen de esta lista.
-
-   Imágenes: escribe la ruta entre comillas, por ejemplo
-   "bucle-01.jpg". Si la dejas vacía ("") se ve un hueco gris
-   provisional.
-
-   imagenes[0]      → imagen grande del detalle (horizontal)
-   imagenes[1..3]   → fila de tres carteles (vertical)
-   imagenes[4]      → imagen a todo el ancho (horizontal)
-   imagenes[5..7]   → mosaico (1 grande + 2 apiladas)
-   portada          → imagen del carrusel y de "Explora"
-   formatoPortada   → proporción de la portada en "Explora" (ancho/alto)
-   anchoPortada     → ancho de la portada en "Explora", en % de su columna
-   ========================================================================= */
 
 const CATEGORIAS = ["Branding", "Editorial", "UX UI", "Motion graphics", "Packaging"];
 
-const LOREM_CORTO =
-  "Lorem ipsum dolor sit amet consectetur.\nLibero odio dictumst nulla proin odio.";
-const LOREM =
-  "Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.";
+const LOREM_CORTO = "Lorem ipsum dolor sit amet consectetur.\nLibero odio dictumst nulla proin odio.";
+const LOREM = "Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate.";
 
-// Nombres y categorías provisionales: cámbialos por los tuyos.
+function proyecto(slug, nombre, categoria, formatoPortada) {
+  return {
+    slug, nombre, categoria,
+    anio: "2025",
+    descripcion: LOREM_CORTO,
+    brief: LOREM,
+    concepto: [LOREM + " " + LOREM, LOREM],
+    portada: "",
+    formatoPortada,
+    imagenes: ["", "", "", ""],
+  };
+}
+
+// Nombres, categorías y años provisionales: cámbialos por los tuyos.
 const PROYECTOS = [
-  {
-    slug: "bucle",
-    nombre: "Bucle",
-    categoria: "Branding",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "262/337",
-    anchoPortada: 78,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "trama",
-    nombre: "Trama",
-    categoria: "UX UI",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "304/221",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "el-arbolito-valiente",
-    nombre: "El arbolito valiente",
-    categoria: "Editorial",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "336/256",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "sorolla",
-    nombre: "Sorolla",
-    categoria: "UX UI",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "304/337",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "dale-cuerda",
-    nombre: "Dale cuerda",
-    categoria: "Branding",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "321/523",
-    anchoPortada: 95,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "roots",
-    nombre: "Roots",
-    categoria: "Packaging",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "337/254",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "016",
-    nombre: "016",
-    categoria: "Editorial",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "4/5",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
-  {
-    slug: "proyecto-08",
-    nombre: "Proyecto 08",
-    categoria: "Motion graphics",
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM, LOREM, LOREM],
-    portada: "",
-    formatoPortada: "4/3",
-    anchoPortada: 100,
-    imagenes: ["", "", "", "", "", "", "", ""],
-  },
+  proyecto("bucle", "Bucle", "Branding", "330/418"),
+  proyecto("trama", "Trama", "UX UI", "330/238"),
+  proyecto("el-arbolito-valiente", "El arbolito valiente", "Editorial", "330/330"),
+  proyecto("roots", "Roots", "Packaging", "330/250"),
+  proyecto("dale-cuerda", "Dale cuerda", "Branding", "330/500"),
+  proyecto("sorolla", "Sorolla", "UX UI", "330/400"),
+  proyecto("016", "016", "Editorial", "330/420"),
+  proyecto("proyecto-08", "Proyecto 08", "Motion graphics", "330/300"),
 ];
 
 
 /* #########################################################################
    2. FUNCIONES COMUNES
-   ######################################################################### */
-
-/* =========================================================================
-   MAIN.JS — funciones comunes a todas las páginas
+   - Marco de rombo, imágenes y huecos provisionales
    - Aparición de textos al hacer scroll (de arriba abajo)
    - Rombos arrastrables
-   - Utilidades para imágenes y huecos provisionales
-   ========================================================================= */
+   ######################################################################### */
 
-/* Marco de rombo (Group_4.svg). Se usa en el carrusel. */
 const MARCO_SVG =
   '<svg viewBox="0 0 334 424" aria-hidden="true">' +
   '<path d="M155.141 18.6792L15.566 193.538V211.698L0 193.538L155.141 0L166.038 27.5L155.141 18.6792Z"/>' +
@@ -159,32 +68,37 @@ const MARCO_SVG =
   '<path d="M178.366 18.6792L317.941 193.538L317.941 211.698L333.507 193.538L178.366 0L167.469 27.5L178.366 18.6792Z"/>' +
   "</svg>";
 
-/* Grises para los huecos provisionales */
-const GRISES = ["#cfcfcf", "#b5b5b5", "#9d9d9d", "#c2c2c2", "#a8a8a8", "#d9d9d9", "#8f8f8f", "#bcbcbc"];
+const GRISES = ["#d9d9d9", "#c4c4c4", "#b0b0b0", "#cfcfcf", "#bababa", "#e0e0e0", "#a6a6a6", "#c9c9c9"];
 
-/* Devuelve una <img> si hay ruta, o un hueco gris con etiqueta si no la hay */
+/* Devuelve una <img> si hay archivo, o un hueco gris con etiqueta si no */
 function mediaHTML(ruta, etiqueta, n = 0) {
-  if (ruta) {
-    return `<img src="${ruta}" alt="${etiqueta}" loading="lazy" draggable="false">`;
-  }
+  if (ruta) return `<img src="${ruta}" alt="${etiqueta}" loading="lazy" draggable="false">`;
   return `<div class="ph" style="--ph:${GRISES[n % GRISES.length]}"><span>${etiqueta}</span></div>`;
 }
 
-/* ---------- Aparición al hacer scroll ---------- */
-/* Cada texto con data-revela aparece (de arriba abajo) cuando entra en pantalla.
-   Se comprueba con la posición en pantalla y no con IntersectionObserver,
-   porque el recorte (clip-path) de la animación confunde al observer. */
+const dosCifras = (n) => String(n).padStart(2, "0");
+
+/* ---------- Aparición de textos ----------
+   Cada texto con data-revela aparece de arriba abajo cuando entra en
+   pantalla. Al terminar se le quita el recorte del todo (clase
+   is-revelado), porque Safari a veces dejaba restos de puntos o rayas. */
 function iniciarRevelado() {
   let pendientes = [...document.querySelectorAll("[data-revela]:not(.is-visible)")];
   let programado = false;
 
+  function terminar(el) {
+    if (el.classList.contains("is-revelado")) return;
+    el.classList.add("is-revelado");
+  }
   function revisar() {
     programado = false;
-    const limite = window.innerHeight * 0.92;
+    const limite = window.innerHeight; // en cuanto asoma en pantalla
     pendientes = pendientes.filter((el) => {
       const r = el.getBoundingClientRect();
       if (r.top < limite && r.bottom > 0) {
         el.classList.add("is-visible");
+        el.addEventListener("transitionend", () => terminar(el), { once: true });
+        setTimeout(() => terminar(el), 1300); // por si no llega el evento
         return false;
       }
       return true;
@@ -195,10 +109,7 @@ function iniciarRevelado() {
     }
   }
   function pedir() {
-    if (!programado) {
-      programado = true;
-      requestAnimationFrame(revisar);
-    }
+    if (!programado) { programado = true; requestAnimationFrame(revisar); }
   }
   window.addEventListener("scroll", pedir, { passive: true });
   window.addEventListener("resize", pedir);
@@ -206,11 +117,12 @@ function iniciarRevelado() {
 }
 
 /* ---------- Elementos arrastrables ----------
-   Cualquier elemento con el atributo data-arrastrable se puede mover con
-   ratón o dedo, y se queda donde lo sueltas. */
-let zArrastre = 20;
+   Todo lo que tiene data-arrastrable se mueve con ratón o dedo y se queda
+   donde lo sueltas. Se mueve con translate3d (capa propia, sin repintar),
+   y siempre pasa por debajo del menú fijo. */
+let zArrastre = 10;
 function hacerArrastrable(el) {
-  let inicioX, inicioY, baseX, baseY, id = null;
+  let inicioX, inicioY, baseX = 0, baseY = 0, id = null;
 
   el.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
@@ -221,19 +133,18 @@ function hacerArrastrable(el) {
     inicioY = e.clientY;
     baseX = parseFloat(el.dataset.x || 0);
     baseY = parseFloat(el.dataset.y || 0);
-    el.style.zIndex = ++zArrastre;
+    zArrastre = Math.min(zArrastre + 1, 40);
+    el.style.zIndex = zArrastre;
     el.classList.add("is-arrastrando");
   });
-
   el.addEventListener("pointermove", (e) => {
     if (e.pointerId !== id) return;
     const x = baseX + e.clientX - inicioX;
     const y = baseY + e.clientY - inicioY;
     el.dataset.x = x;
     el.dataset.y = y;
-    el.style.translate = `${x}px ${y}px`;
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   });
-
   const soltar = (e) => {
     if (e.pointerId !== id) return;
     id = null;
@@ -266,8 +177,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const cont = document.querySelector(".carrusel");
   if (!cont || typeof PROYECTOS === "undefined") return;
 
+  const metaEl = document.querySelector(".carrusel-meta");
   const nombreEl = document.querySelector(".carrusel-nombre");
   const descEl = document.querySelector(".carrusel-desc");
+  const textos = [metaEl, nombreEl, descEl];
   const N = PROYECTOS.length;
 
   /* Ajustes ------------------------------------------------------------- */
@@ -361,14 +274,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function actualizarTextos() {
     const p = PROYECTOS[activo];
-    nombreEl.style.opacity = 0;
-    descEl.style.opacity = 0;
+    textos.forEach((el) => (el.style.opacity = 0));
     clearTimeout(actualizarTextos._t);
     actualizarTextos._t = setTimeout(() => {
+      metaEl.textContent = `${String(activo + 1).padStart(2, "0")} — [${p.categoria}] — [${p.anio}]`;
       nombreEl.textContent = p.nombre;
       descEl.textContent = p.descripcion;
-      nombreEl.style.opacity = 1;
-      descEl.style.opacity = 1;
+      textos.forEach((el) => (el.style.opacity = 1));
     }, 160);
   }
 
@@ -466,6 +378,8 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
+
+
 /* #########################################################################
    4. TRITURADORA
    ######################################################################### */
@@ -488,7 +402,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const pista = escena.querySelector(".trituradora-pista");
 
   /* Ajustes ------------------------------------------------------------- */
-  const COLUMNAS = 2;            // rombos a lo ancho del retrato (más = más trozos)
+  const PIEZAS = 8;              // número de trozos en los que se rompe el retrato
+  const COLUMNAS = 1.6;          // tamaño de los rombos: cuántos caben a lo ancho del retrato
   const PROPORCION = 171 / 217;  // proporción del rombo (ancho / alto)
   const DURACION_ENTRADA = 1500; // ms que tarda el retrato en entrar
   const DURACION_SALIDA = 1300;  // ms que tarda en volver a salir entero
@@ -538,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function ponerRetrato(x, y, recorteAbajo = 0) {
     rx = x; ry = y;
-    retrato.style.transform = `translate(${x}px, ${y}px)`;
+    retrato.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     retrato.style.clipPath = recorteAbajo > 0 ? `inset(0 0 ${recorteAbajo}px 0)` : "";
   }
 
@@ -671,50 +586,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }, Math.max(0, 250 + DURACION_ENTRADA + 500 - (performance.now() - inicio)));
   }
 
-  /* Cortar el dibujo en rombos ------------------------------------------ */
+  /* Cortar el dibujo en rombos ------------------------------------------
+     Se cortan rombos con dos redes encajadas (cubren todo el dibujo sin
+     huecos) y se quedan los PIEZAS trozos con más dibujo. Con COLUMNAS = 1.6
+     salen 9 trozos con tinta; el noveno es una esquina casi vacía. */
   function crearFragmentos(pw, ph, g) {
     capa.innerHTML = "";
     const w = pw / COLUMNAS;
     const h = w / PROPORCION;
     const filas = Math.ceil(ph / h);
+    const cols = Math.ceil(COLUMNAS);
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const lista = [];
-    const centros = [];
-    // Dos redes de rombos encajadas: juntas cubren todo el dibujo sin huecos
+    const candidatos = [];
     for (let f = 0; f <= filas; f++) {
-      for (let c = 0; c <= COLUMNAS; c++) {
-        centros.push([c * w, f * h]);
-        centros.push([c * w + w / 2, f * h + h / 2]);
+      for (let c = 0; c <= cols; c++) {
+        for (const [cx, cy] of [[c * w, f * h], [c * w + w / 2, f * h + h / 2]]) {
+          const fx = cx - w / 2, fy = cy - h / 2;
+          if (fx + w <= 0 || fy + h <= 0 || fx >= pw || fy >= ph) continue;
+          const lienzo = document.createElement("canvas");
+          lienzo.width = Math.round(w * dpr);
+          lienzo.height = Math.round(h * dpr);
+          const ctx = lienzo.getContext("2d");
+          ctx.scale(dpr, dpr);
+          ctx.beginPath();
+          ctx.moveTo(w / 2, 0);
+          ctx.lineTo(w, h / 2);
+          ctx.lineTo(w / 2, h);
+          ctx.lineTo(0, h / 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(fuente, -fx, -fy, pw, ph);
+          let tinta = 0;
+          try {
+            const datos = ctx.getImageData(0, 0, lienzo.width, lienzo.height).data;
+            for (let i = 3; i < datos.length; i += 4) tinta += datos[i];
+          } catch (err) {
+            tinta = (Math.min(fx + w, pw) - Math.max(fx, 0)) * (Math.min(fy + h, ph) - Math.max(fy, 0));
+          }
+          if (tinta > 0) candidatos.push({ lienzo, fx, fy, tinta });
+        }
       }
     }
-    centros.forEach(([cx, cy]) => {
-      const fx = cx - w / 2, fy = cy - h / 2;
-      if (fx + w <= 0 || fy + h <= 0 || fx >= pw || fy >= ph) return;
-
-      const lienzo = document.createElement("canvas");
-      lienzo.width = Math.round(w * dpr);
-      lienzo.height = Math.round(h * dpr);
-      const ctx = lienzo.getContext("2d");
-      ctx.scale(dpr, dpr);
-      ctx.beginPath();
-      ctx.moveTo(w / 2, 0);
-      ctx.lineTo(w, h / 2);
-      ctx.lineTo(w / 2, h);
-      ctx.lineTo(0, h / 2);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(fuente, -fx, -fy, pw, ph);
-
-      // Descarta los rombos vacíos (sin dibujo)
-      try {
-        const datos = ctx.getImageData(0, 0, lienzo.width, lienzo.height).data;
-        let tinta = 0;
-        for (let i = 3; i < datos.length; i += 4) if (datos[i] > 60) tinta++;
-        if (tinta < lienzo.width * lienzo.height * 0.004) return;
-      } catch (err) {
-        /* no se pudo leer la imagen: se queda el trozo */
-      }
-
+    candidatos.sort((a, b) => b.tinta - a.tinta);
+    return candidatos.slice(0, PIEZAS).map(({ lienzo, fx, fy }) => {
       const el = document.createElement("div");
       el.className = "fragmento";
       el.style.width = w + "px";
@@ -722,7 +636,6 @@ document.addEventListener("DOMContentLoaded", () => {
       el.style.visibility = "hidden";
       el.appendChild(lienzo);
       capa.appendChild(el);
-
       const frag = {
         el, w, h, fx, fy,
         x: g.casaX + fx,
@@ -732,13 +645,12 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       pintarFragmento(frag);
       hacerFragmentoArrastrable(frag);
-      lista.push(frag);
+      return frag;
     });
-    return lista;
   }
 
   function pintarFragmento(f, recorteAbajo = 0) {
-    f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.r}deg)`;
+    f.el.style.transform = `translate3d(${f.x}px, ${f.y}px, 0) rotate(${f.r}deg)`;
     f.el.style.clipPath = recorteAbajo > 0 ? `inset(0 0 ${recorteAbajo}px 0)` : "";
   }
 
@@ -877,82 +789,72 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* #########################################################################
-   5. PÁGINAS EXPLORA Y DETALLE
-   ######################################################################### */
 
-/* =========================================================================
-   PÁGINAS QUE SE RELLENAN CON LOS DATOS DE LA PARTE 1
-   - Explora (proyectos.html): collage + filtro por categorías
+
+/* #########################################################################
+   5. PÁGINAS QUE SE RELLENAN CON LOS DATOS DE LA PARTE 1
+   - Explora (proyectos.html): collage en 3 columnas + filtro por categorías
    - Detalle (proyecto.html?p=slug)
-   ========================================================================= */
+   ######################################################################### */
 (function () {
   const pagina = document.body.dataset.pagina;
 
   /* ---------------- EXPLORA ---------------- */
   if (pagina === "proyectos") {
     const lista = document.querySelector(".categorias ul");
-    const colA = document.querySelector(".collage-col--a");
-    const colB = document.querySelector(".collage-col--b");
-    let filtro = null;
+    const columnas = [...document.querySelectorAll(".collage-col")];
+    let filtro = null; // null = Todos
 
-    // Botones de categoría
-    CATEGORIAS.forEach((cat) => {
+    // Botones: Todos + categorías
+    ["Todos", ...CATEGORIAS].forEach((cat) => {
       const li = document.createElement("li");
       li.innerHTML = `<button type="button" class="subraya">${cat}</button>`;
-      li.firstChild.addEventListener("click", () => {
-        filtro = filtro === cat ? null : cat;   // pulsar otra vez la activa = ver todos
-        lista.querySelectorAll("button").forEach((b) => {
-          const on = b.textContent === filtro;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-pressed", on);
-        });
+      const b = li.firstChild;
+      b.addEventListener("click", () => {
+        filtro = cat === "Todos" || filtro === cat ? null : cat;
+        marcar();
         pintar();
       });
       lista.appendChild(li);
     });
+    function marcar() {
+      lista.querySelectorAll("button").forEach((b) => {
+        const on = filtro ? b.textContent === filtro : b.textContent === "Todos";
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on);
+      });
+    }
 
-    // Una pieza del collage por proyecto
+    // Una pieza por proyecto, con su pie de foto
     const piezas = PROYECTOS.map((p, i) => {
       const a = document.createElement("a");
       a.className = "collage-item";
       a.href = `proyecto.html?p=${encodeURIComponent(p.slug)}`;
-      a.style.setProperty("--ratio", p.formatoPortada || "4/5");
-      a.style.setProperty("--w", (p.anchoPortada || 100) + "%");
       a.setAttribute("aria-label", p.nombre);
-      a.innerHTML = `<div class="media">${mediaHTML(p.portada, p.nombre, i)}</div>`;
+      a.innerHTML =
+        `<div class="media" style="aspect-ratio:${p.formatoPortada || "330/420"}">${mediaHTML(p.portada, p.nombre, i)}</div>` +
+        `<p class="texto"><span class="btn-label">${dosCifras(i + 1)} — ${p.nombre}</span></p>` +
+        `<p class="meta">[${p.categoria}] [${p.anio}]</p>`;
       a._p = p;
       return a;
     });
 
-    // Reparte las piezas en dos columnas escalonadas (cada una va a la más corta)
+    // Reparte en orden por las 3 columnas (en móvil, todo en una)
     function pintar() {
       const visibles = piezas.filter((el) => !filtro || el._p.categoria === filtro);
-      colA.innerHTML = "";
-      colB.innerHTML = "";
       const movil = window.matchMedia("(max-width: 760px)").matches;
-      const anchoCol = colA.getBoundingClientRect().width || 300;
-      let altoA = 0;
-      let altoB = movil ? 0 : parseFloat(getComputedStyle(colB).paddingTop) || 0;
-      visibles.forEach((el) => {
-        const [w, h] = (el._p.formatoPortada || "4/5").split("/").map(Number);
-        const alto = (anchoCol * (el._p.anchoPortada || 100) / 100) * (h / w) + 30;
-        if (movil || altoA <= altoB) { colA.appendChild(el); altoA += alto; }
-        else { colB.appendChild(el); altoB += alto; }
-      });
-      // Pequeña entrada al filtrar
+      columnas.forEach((c) => (c.innerHTML = ""));
       visibles.forEach((el, k) => {
+        columnas[movil ? 0 : k % 3].appendChild(el);
         el.style.opacity = 0;
         setTimeout(() => (el.style.opacity = 1), 40 + k * 50);
       });
     }
 
+    marcar();
     pintar();
     let t;
-    window.addEventListener("resize", () => {
-      clearTimeout(t);
-      t = setTimeout(pintar, 200);
-    });
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(pintar, 200); });
   }
 
   /* ---------------- DETALLE ---------------- */
@@ -964,23 +866,23 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = `${p.nombre} — Martina Escribano`;
     document.querySelector(".det-titulo").textContent = p.nombre;
     document.querySelector(".det-brief").textContent = p.brief;
-    document.querySelectorAll("[data-c]").forEach((el) => {
-      el.textContent = p.concepto[+el.dataset.c] || "";
-    });
+    document.querySelectorAll("[data-c]").forEach((el) => (el.textContent = p.concepto[+el.dataset.c] || ""));
     document.querySelectorAll(".det-img").forEach((el) => {
       const i = +el.dataset.i;
-      el.innerHTML = mediaHTML(p.imagenes[i], `${p.nombre} · ${i + 1}`, idx + i);
+      el.innerHTML = mediaHTML(p.imagenes[i], el.dataset.etiqueta || `${p.nombre} · ${i + 1}`, idx + i);
     });
 
     // Más proyectos: los 4 siguientes de la lista
     const fila = document.querySelector(".det-mas-fila");
     for (let k = 1; k <= Math.min(4, PROYECTOS.length - 1); k++) {
-      const q = PROYECTOS[(idx + k) % PROYECTOS.length];
+      const n = (idx + k) % PROYECTOS.length;
+      const q = PROYECTOS[n];
       const a = document.createElement("a");
       a.href = `proyecto.html?p=${encodeURIComponent(q.slug)}`;
       a.innerHTML =
-        `<div class="media">${mediaHTML(q.portada, q.nombre, idx + k)}</div>` +
-        `<p><span class="btn-label">${q.nombre}</span></p>`;
+        `<div class="media">${mediaHTML(q.portada, q.nombre, n)}</div>` +
+        `<p class="texto"><span class="btn-label">${dosCifras(n + 1)} — ${q.nombre}</span></p>` +
+        `<p class="meta">[${q.categoria}] [${q.anio}]</p>`;
       fila.appendChild(a);
     }
   }

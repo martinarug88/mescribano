@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-pagina="home">
-  <header class="site-header">
-    <a class="brand" href="index.html">Martina Escribano</a>
-    <a class="nav-proyectos subraya" href="proyectos.html">[Proyectos]</a>
-    <nav class="nav-dcha" aria-label="Principal">
-      <a class="subraya" href="about.html">About</a>
+  <!-- Menú fijo -->
+  <header class="cabecera">
+    <a class="marca" href="index.html">Martina Escribano</a>
+    <a class="subraya menu-proyectos" href="proyectos.html">Proyectos</a>
+    <nav class="menu-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html">Sobre mí</a>
       <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
       <a class="subraya" href="#">Contacto</a>
     </nav>
@@ -22,54 +23,63 @@
 
   <main>
     <!-- 1. HERO -->
-    <section class="section hero pantalla pantalla--primera">
-      <h1 class="titulo" data-revela>Título</h1>
-      <div class="abajo">
-      <div class="hero-figura">
-        <!-- Cambia el hueco gris por tu foto: <img src="foto.jpg" alt="Martina Escribano"> -->
-        <div class="hero-foto media"><div class="ph" style="--ph:#a9a9a9"><span>Foto</span></div></div>
-        <div class="marco"><svg viewBox="0 0 334 424" aria-hidden="true"><path d="M155.141 18.6792L15.566 193.538V211.698L0 193.538L155.141 0L166.038 27.5L155.141 18.6792Z"/><path d="M178.366 404.449L317.941 229.59V211.43L333.507 229.59L178.366 423.128L167.469 395.628L178.366 404.449Z"/><path d="M155.141 404.449L15.566 229.59L15.566 211.43L0 229.59L155.141 423.128L166.038 395.628L155.141 404.449Z"/><path d="M178.366 18.6792L317.941 193.538L317.941 211.698L333.507 193.538L178.366 0L167.469 27.5L178.366 18.6792Z"/></svg></div>
-      </div>
-      <div class="hero-texto">
-        <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
-        <a class="btn" href="about.html"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Sobre mi</span></a>
-      </div>
+    <section class="seccion hero pantalla pantalla--primera">
+      <h1 class="titulo" data-revela>Diseño gráfico<br>en construcción</h1>
+      <div class="rejilla abajo hero-abajo">
+        <p class="meta hero-meta" data-revela>[Diseñadora gráfica]<br>[Portfolio 2026]</p>
+        <div class="hero-col">
+          <div class="hero-figura">
+            <!-- Cambia el hueco gris por tu foto: <img src="foto.jpg" alt="Martina Escribano"> -->
+            <div class="hero-foto media"><div class="ph" style="--ph:#d9d9d9"><span>Foto</span></div></div>
+            <div class="marco"><svg viewBox="0 0 334 424" aria-hidden="true"><path d="M155.141 18.6792L15.566 193.538V211.698L0 193.538L155.141 0L166.038 27.5L155.141 18.6792Z"/><path d="M178.366 404.449L317.941 229.59V211.43L333.507 229.59L178.366 423.128L167.469 395.628L178.366 404.449Z"/><path d="M155.141 404.449L15.566 229.59L15.566 211.43L0 229.59L155.141 423.128L166.038 395.628L155.141 404.449Z"/><path d="M178.366 18.6792L317.941 193.538L317.941 211.698L333.507 193.538L178.366 0L167.469 27.5L178.366 18.6792Z"/></svg></div>
+          </div>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate.</p>
+          <a class="btn" href="about.html"><svg class="rombo rombo-icono" viewBox="0 0 171 217" aria-hidden="true"><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg><span class="btn-label">Sobre mí</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- 2. PROYECTOS (carrusel) -->
-    <section class="section section--negra proyectos pantalla">
-      <h2 class="titulo" data-revela>Proyectos</h2>
+    <!-- 2. PROYECTOS DESTACADOS (carrusel 3D) -->
+    <section class="seccion seccion--negra proyectos pantalla">
+      <p class="meta etiqueta" data-revela>Proyectos destacados</p>
       <div class="carrusel-zona">
-        <p class="carrusel-nombre" aria-live="polite"></p>
         <div class="carrusel" tabindex="0" aria-label="Carrusel de proyectos. Arrastra o usa las flechas."></div>
-        <p class="carrusel-desc texto"></p>
-        <div class="btn-wrap"><a class="btn" href="proyectos.html"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Explora todos</span></a></div>
+      </div>
+      <div class="rejilla carrusel-info">
+        <div class="carrusel-titulo">
+          <p class="meta carrusel-meta"></p>
+          <p class="titulo carrusel-nombre" aria-live="polite"></p>
+        </div>
+        <div class="carrusel-col">
+          <p class="texto carrusel-desc"></p>
+          <a class="btn" href="proyectos.html"><svg class="rombo rombo-icono" viewBox="0 0 171 217" aria-hidden="true"><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg><span class="btn-label">Explora todos</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- 3. PRUEBA (trama de rombos arrastrables) -->
-    <section class="section prueba pantalla">
-      <h2 class="titulo" data-revela>Prueba</h2>
+    <!-- 3. TRAMA DE ROMBOS + PIE -->
+    <section class="seccion trama-seccion pantalla">
       <div class="trama">
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
-        <span class="rombo" data-arrastrable></span>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
+        <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
       </div>
-      <div class="prueba-texto abajo">
-        <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
-        <!-- Enlace provisional -->
-        <a class="btn" href="#"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Contact</span></a>
-      </div>
+      <!-- Pie: cambia los "#" por tus enlaces -->
+      <footer class="pie rejilla">
+        <a class="subraya" href="#">[Instagram]</a>
+        <a class="subraya" href="#">[LinkedIn]</a>
+        <a class="subraya" href="#">[Email]</a>
+        <span>Martina Escribano ©2026</span>
+      </footer>
     </section>
   </main>
 

@@ -10,29 +10,36 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-pagina="proyectos">
-  <header class="site-header">
-    <a class="brand" href="index.html">Martina Escribano</a>
-    <a class="nav-proyectos subraya" href="proyectos.html" aria-current="page">[Proyectos]</a>
-    <nav class="nav-dcha" aria-label="Principal">
-      <a class="subraya" href="about.html">About</a>
+  <!-- Menú fijo -->
+  <header class="cabecera">
+    <a class="marca" href="index.html">Martina Escribano</a>
+    <a class="subraya menu-proyectos" href="proyectos.html" aria-current="page">Proyectos</a>
+    <nav class="menu-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html">Sobre mí</a>
       <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
       <a class="subraya" href="#">Contacto</a>
     </nav>
   </header>
 
   <main>
-    <section class="section explora">
+    <section class="seccion explora">
       <h1 class="titulo" data-revela>Explora</h1>
-      <div class="explora-cuerpo">
+      <div class="rejilla explora-cuerpo">
         <div class="categorias">
-          <h2 class="subtitulo" data-revela>[Categorias]</h2>
+          <h2 class="subtitulo" data-revela>Categorías</h2>
           <ul data-revela></ul>
         </div>
-        <div class="collage">
-          <div class="collage-col collage-col--a"></div>
-          <div class="collage-col collage-col--b"></div>
-        </div>
+        <div class="collage-col"></div>
+        <div class="collage-col"></div>
+        <div class="collage-col"></div>
       </div>
+      <!-- Pie: cambia los "#" por tus enlaces -->
+      <footer class="pie rejilla">
+        <a class="subraya" href="#">[Instagram]</a>
+        <a class="subraya" href="#">[LinkedIn]</a>
+        <a class="subraya" href="#">[Email]</a>
+        <span>Martina Escribano ©2026</span>
+      </footer>
     </section>
   </main>
 

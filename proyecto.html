@@ -10,50 +10,58 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-pagina="detalle">
-  <header class="site-header">
-    <a class="brand" href="index.html">Martina Escribano</a>
-    <a class="nav-proyectos subraya" href="proyectos.html">[Proyectos]</a>
-    <nav class="nav-dcha" aria-label="Principal">
-      <a class="subraya" href="about.html">About</a>
+  <!-- Menú fijo -->
+  <header class="cabecera">
+    <a class="marca" href="index.html">Martina Escribano</a>
+    <a class="subraya menu-proyectos" href="proyectos.html" aria-current="page">Proyectos</a>
+    <nav class="menu-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html">Sobre mí</a>
       <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
       <a class="subraya" href="#">Contacto</a>
     </nav>
   </header>
 
-  <!-- Esta página se rellena sola con los datos de script.js (parte 1) (proyecto.html?p=slug) -->
+  <!-- Esta página se rellena sola con los datos de script.js (parte 1): proyecto.html?p=slug -->
   <main>
-    <article class="section detalle">
-      <div class="det-primera pantalla pantalla--primera">
-      <h1 class="titulo det-titulo" data-revela></h1>
-      <div class="det-intro abajo">
-        <div>
-          <h2 class="subtitulo" data-revela>Brief</h2>
-          <p class="texto det-brief" data-revela style="margin-top:22px"></p>
+    <article>
+      <!-- 1. Título, brief e imagen principal -->
+      <section class="seccion det-primera pantalla pantalla--primera">
+        <h1 class="titulo det-titulo" data-revela></h1>
+        <div class="rejilla abajo det-intro">
+          <div class="det-brief-col">
+            <h2 class="subtitulo" data-revela>Brief</h2>
+            <p class="texto det-brief" data-revela></p>
+          </div>
+          <div class="media det-img det-principal" data-i="0"></div>
         </div>
-        <div class="media det-img" data-i="0"></div>
-      </div>
-      </div>
-      <div class="det-concepto">
-        <h2 class="subtitulo" data-revela>Concept</h2>
-        <div><p class="texto" data-revela data-c="0"></p><p class="texto" data-revela data-c="1"></p></div>
-        <div><p class="texto" data-revela data-c="2"></p></div>
-      </div>
-      <div class="det-carteles">
-        <div class="media det-img" data-i="1"></div>
-        <div class="media det-img" data-i="2"></div>
-        <div class="media det-img" data-i="3"></div>
-      </div>
-      <div class="media det-img det-ancha" data-i="4"></div>
-      <hr class="det-linea">
-      <div class="det-mosaico">
-        <div class="media det-img grande" data-i="5"></div>
-        <div class="apiladas">
-          <div class="media det-img" data-i="6"></div>
-          <div class="media det-img" data-i="7"></div>
+      </section>
+
+      <!-- 2. Concepto y carteles -->
+      <section class="seccion det-concepto pantalla">
+        <div class="rejilla det-concepto-textos">
+          <h2 class="subtitulo" data-revela>Concepto</h2>
+          <p class="texto" data-revela data-c="0"></p>
+          <p class="texto" data-revela data-c="1"></p>
         </div>
-      </div>
-      <h2 class="titulo det-mas" data-revela>Más proyectos</h2>
-      <div class="det-mas-fila"></div>
+        <div class="rejilla abajo det-carteles">
+          <div class="media det-img" data-i="1" data-etiqueta="Cartel 01"></div>
+          <div class="media det-img" data-i="2" data-etiqueta="Cartel 02"></div>
+          <div class="media det-img" data-i="3" data-etiqueta="Cartel 03"></div>
+        </div>
+      </section>
+
+      <!-- 3. Más proyectos + pie -->
+      <section class="seccion det-mas pantalla">
+        <h2 class="titulo det-mas-titulo" data-revela>Más proyectos</h2>
+        <div class="rejilla abajo det-mas-fila"></div>
+      <!-- Pie: cambia los "#" por tus enlaces -->
+      <footer class="pie rejilla">
+        <a class="subraya" href="#">[Instagram]</a>
+        <a class="subraya" href="#">[LinkedIn]</a>
+        <a class="subraya" href="#">[Email]</a>
+        <span>Martina Escribano ©2026</span>
+      </footer>
+      </section>
     </article>
   </main>
 
