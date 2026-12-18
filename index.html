@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martina Escribano — Portfolio</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- IvyPresto Display (Adobe Fonts) -->
+  <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="home">
+  <header class="site-header">
+    <a class="brand" href="index.html">Martina Escribano</a>
+    <a class="nav-proyectos subraya" href="proyectos.html">[Proyectos]</a>
+    <nav class="nav-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html">About</a>
+      <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
+      <a class="subraya" href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="section hero pantalla pantalla--primera">
+      <h1 class="titulo" data-revela>Título</h1>
+      <div class="abajo">
+      <div class="hero-figura">
+        <!-- Cambia el hueco gris por tu foto: <img src="foto.jpg" alt="Martina Escribano"> -->
+        <div class="hero-foto media"><div class="ph" style="--ph:#a9a9a9"><span>Foto</span></div></div>
+        <div class="marco"><svg viewBox="0 0 334 424" aria-hidden="true"><path d="M155.141 18.6792L15.566 193.538V211.698L0 193.538L155.141 0L166.038 27.5L155.141 18.6792Z"/><path d="M178.366 404.449L317.941 229.59V211.43L333.507 229.59L178.366 423.128L167.469 395.628L178.366 404.449Z"/><path d="M155.141 404.449L15.566 229.59L15.566 211.43L0 229.59L155.141 423.128L166.038 395.628L155.141 404.449Z"/><path d="M178.366 18.6792L317.941 193.538L317.941 211.698L333.507 193.538L178.366 0L167.469 27.5L178.366 18.6792Z"/></svg></div>
+      </div>
+      <div class="hero-texto">
+        <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
+        <a class="btn" href="about.html"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Sobre mi</span></a>
+      </div>
+      </div>
+    </section>
+
+    <!-- 2. PROYECTOS (carrusel) -->
+    <section class="section section--negra proyectos pantalla">
+      <h2 class="titulo" data-revela>Proyectos</h2>
+      <div class="carrusel-zona">
+        <p class="carrusel-nombre" aria-live="polite"></p>
+        <div class="carrusel" tabindex="0" aria-label="Carrusel de proyectos. Arrastra o usa las flechas."></div>
+        <p class="carrusel-desc texto"></p>
+        <div class="btn-wrap"><a class="btn" href="proyectos.html"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Explora todos</span></a></div>
+      </div>
+    </section>
+
+    <!-- 3. PRUEBA (trama de rombos arrastrables) -->
+    <section class="section prueba pantalla">
+      <h2 class="titulo" data-revela>Prueba</h2>
+      <div class="trama">
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+      </div>
+      <div class="prueba-texto abajo">
+        <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
+        <!-- Enlace provisional -->
+        <a class="btn" href="#"><span class="rombo-icono" aria-hidden="true"></span><span class="btn-label">Contact</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

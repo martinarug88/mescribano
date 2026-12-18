@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Martina Escribano</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- IvyPresto Display (Adobe Fonts) -->
+  <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="about">
+  <header class="site-header">
+    <a class="brand" href="index.html">Martina Escribano</a>
+    <a class="nav-proyectos subraya" href="proyectos.html">[Proyectos]</a>
+    <nav class="nav-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html" aria-current="page">About</a>
+      <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
+      <a class="subraya" href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. MI VERSIÓN + trituradora -->
+    <section class="section version pantalla pantalla--primera">
+      <h1 class="titulo" data-revela>Mi versión</h1>
+
+      <div class="trituradora">
+        <div class="fragmentos"></div>
+        <img class="retrato" src="retrato-martina.png" alt="Retrato ilustrado de Martina Escribano" draggable="false">
+        <div class="maquina" aria-hidden="true">
+          <span class="maquina-ranura"></span>
+          <span class="rombo-icono"></span>
+        </div>
+        <p class="trituradora-pista">Arrastra el retrato a la máquina</p>
+      </div>
+
+      <div class="version-textos abajo">
+        <div>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
+        </div>
+        <div>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci pellentesque blandit pellentesque.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MI EXPERIENCIA -->
+    <section class="section section--negra experiencia pantalla">
+      <h2 class="titulo" data-revela>Mi experiencia</h2>
+      <div class="linea-tiempo abajo">
+        <div class="puesto">
+          <span class="rombo-icono" aria-hidden="true"></span>
+          <div data-revela>
+            <h3 class="subtitulo">Prácticas diseño gráfico</h3>
+            <p class="puesto-empresa">Familia la Ancha</p>
+          </div>
+          <p class="puesto-fecha" data-revela>[Octubre 2025-Mayo 2026]</p>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci.</p>
+        </div>
+        <div class="puesto">
+          <span class="rombo-icono" aria-hidden="true"></span>
+          <div data-revela>
+            <h3 class="subtitulo">Profesora de dibujo</h3>
+            <p class="puesto-empresa">Academia Nuevo Arte</p>
+          </div>
+          <p class="puesto-fecha" data-revela>[Septiembre 2021- Mayo 2024]</p>
+          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate. Pharetra tincidunt auctor congue leo orci.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MIS HABILIDADES -->
+    <section class="section habilidades pantalla">
+      <h2 class="titulo" data-revela>Mis habilidades</h2>
+      <div class="escalera">
+        <span class="rombo" data-arrastrable></span>
+        <span></span>
+        <span></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+        <span class="rombo" data-arrastrable></span>
+      </div>
+      <div class="skills abajo">
+        <div class="skill-grupo" data-revela>
+          <h3 class="subtitulo">[Diseño gráfico]</h3>
+          <ul><li>Branding</li><li>Editorial</li><li>UX UI</li><li>Motion graphics</li><li>Packaging</li></ul>
+        </div>
+        <div class="skill-grupo" data-revela>
+          <h3 class="subtitulo">[Software]</h3>
+          <ul><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Premiere</li><li>After effects</li><li>Figma</li><li>Canva</li></ul>
+        </div>
+        <div class="skill-grupo" data-revela>
+          <h3 class="subtitulo">[Otras]</h3>
+          <ul><li>Ilustración</li><li>Dirección de arte</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

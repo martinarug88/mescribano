@@ -1,0 +1,625 @@
+/* =========================================================================
+   MARTINA ESCRIBANO — PORTFOLIO
+   Estilos generales. Las medidas de escritorio son las del wireframe
+   (1440 px de ancho) y se reducen en tablet y móvil.
+   ========================================================================= */
+
+/* ---------- Tipografías ---------- */
+/* IvyPresto Display llega desde Adobe Fonts (enlace en el <head>). */
+@font-face {
+  font-family: "Grantha Sangam MN";
+  src: url("grantha-sangam-mn-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Grantha Sangam MN";
+  src: url("grantha-sangam-mn-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  --negro: #000;
+  --blanco: #fff;
+  --linea: #c8c8c8;          /* línea gris bajo el menú */
+
+  --f-titulo: "ivypresto-display", "Times New Roman", serif;
+  --f-texto: "Grantha Sangam MN", "Helvetica Neue", Arial, sans-serif;
+
+  --t-titulo: clamp(46px, 6.667vw, 96px);   /* 96 px a 1440 */
+  --t-texto: 18px;
+  --t-sub: clamp(18px, 1.667vw, 24px);      /* 24 px a 1440 */
+  --t-menu: clamp(16px, 1.667vw, 24px);     /* 24 px a 1440 */
+
+  --m: clamp(16px, 1.667vw, 24px);          /* margen lateral */
+  --col2: 50.8%;                            /* donde empieza la columna derecha */
+
+  /* Forma del rombo (sacada de Vector_45.svg, 171 × 217) */
+  --rombo: polygon(0% 54.89%, 0% 45.38%, 45.86% 0%, 49.66% 2.17%, 53.79% 0%,
+    100% 45.38%, 100% 54.89%, 53.79% 100%, 49.66% 97.55%, 45.86% 100%);
+  --rombo-ratio: 171 / 217;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--f-texto);
+  font-size: var(--t-texto);
+  line-height: 1.08;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+@supports (overflow: clip) { body { overflow-x: clip; } }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+
+/* Subrayado al pasar el ratón: enlaces del menú y botones */
+.subraya, .btn-label {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s;
+}
+a:hover .btn-label, .subraya:hover, .subraya[aria-current="page"],
+.subraya.is-active {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Cabecera ---------- */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  margin: 0 var(--m);
+  padding: 18px 0 12px;
+  border-bottom: 1px solid var(--linea);
+  font-size: var(--t-menu);
+  position: relative;
+  z-index: 2;
+}
+.brand {
+  font-family: var(--f-titulo);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: var(--t-menu);
+}
+.nav-proyectos { justify-self: center; }
+.nav-dcha { justify-self: end; display: flex; gap: clamp(18px, 2.5vw, 36px); }
+
+/* ---------- Títulos y textos ---------- */
+.titulo {
+  font-family: var(--f-titulo);
+  font-size: var(--t-titulo);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  padding-top: 0.42em;
+}
+.subtitulo {
+  font-weight: 700;
+  font-size: var(--t-sub);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.texto { max-width: 330px; }
+.texto + .texto { margin-top: 1.1em; }
+.section { position: relative; padding: 0 var(--m); }
+.section--negra { background: var(--negro); color: var(--blanco); }
+
+/* ---------- Botón con rombo ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-texto);
+  margin-top: 38px;
+}
+.btn .rombo-icono { position: relative; top: -0.12em; }
+.rombo-icono {
+  display: inline-block;
+  width: 11px;
+  aspect-ratio: var(--rombo-ratio);
+  background: currentColor;
+  clip-path: var(--rombo);
+  flex: none;
+}
+
+/* ---------- Formas de rombo ---------- */
+.rombo {
+  display: block;
+  aspect-ratio: var(--rombo-ratio);
+  background: var(--negro);
+  clip-path: var(--rombo);
+}
+.marco { display: block; aspect-ratio: 334 / 424; color: var(--negro); }
+.marco svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+/* Elementos que se pueden arrastrar */
+[data-arrastrable] {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-arrastrable].is-arrastrando { cursor: grabbing; }
+
+/* ---------- Huecos provisionales para imágenes ---------- */
+.ph {
+  position: relative;
+  background: var(--ph, #c9c9c9);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.ph span {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.45);
+}
+.media { position: relative; overflow: hidden; background: #ddd; }
+.media > img, .media > .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Aparición al hacer scroll (de arriba abajo) ---------- */
+html.js [data-revela] {
+  clip-path: inset(-30% -10% 100% -10%);
+  transform: translateY(-0.5em);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.1, 1), transform 1.1s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+html.js [data-revela].is-visible {
+  clip-path: inset(-30% -10% -30% -10%);
+  transform: none;
+}
+
+/* =========================================================================
+   HOME
+   ========================================================================= */
+.hero { min-height: 940px; padding-bottom: 40px; }
+.hero-figura {
+  position: relative;
+  width: 334px;
+  margin: 150px 0 0 calc(60% - 167px);
+}
+.hero-foto {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 216px; height: 340px;
+  transform: translate(-50%, -50%);
+}
+.hero-figura .marco { position: relative; width: 334px; z-index: 3; }
+.hero-texto { margin: 40px 0 0 var(--col2); }
+
+/* --- Proyectos (carrusel) --- */
+.proyectos { padding-bottom: 70px; overflow: hidden; }
+.carrusel-nombre {
+  font-family: var(--f-titulo);
+  font-size: clamp(24px, 2.25vw, 32px);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 90px;
+  min-height: 1.2em;
+  transition: opacity 0.3s;
+}
+.carrusel {
+  position: relative;
+  height: var(--c-alto);
+  margin-top: 18px;
+  perspective: 900px;            /* lo ajusta carrusel.js según el tamaño */
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  --c-ancho: clamp(200px, 24vw, 345px);
+  --c-alto: calc(var(--c-ancho) * 217 / 171 + 40px);
+}
+.carrusel.is-arrastrando { cursor: grabbing; }
+.carrusel-tarjeta {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--c-ancho);
+  aspect-ratio: var(--rombo-ratio);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.carrusel-img {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--rombo);
+  background: #7d7d7d;
+}
+.carrusel-img .capa {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.carrusel-img .capa.is-activa { opacity: 1; }
+.carrusel-img .capa > img, .carrusel-img .capa > .ph { width: 100%; height: 100%; object-fit: cover; }
+.carrusel-img .ph span { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); white-space: nowrap; }
+.carrusel-tarjeta .marco {
+  position: absolute;
+  left: -5.5%; top: -5.5%;
+  width: 111%;
+  color: var(--blanco);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+/* El marco blanco solo aparece al pasar por el rombo del centro */
+@media (hover: hover) {
+  .carrusel-tarjeta.is-centro:hover .marco { opacity: 1; }
+}
+.carrusel-tarjeta.is-centro { cursor: pointer; }
+.carrusel-desc {
+  text-align: center;
+  white-space: pre-line;
+  margin: 70px auto 0;
+  max-width: 320px;
+  transition: opacity 0.3s;
+}
+.proyectos .btn-wrap { text-align: center; }
+.proyectos .btn { margin-top: 32px; }
+
+/* --- Prueba (trama de rombos) --- */
+.prueba { min-height: 1000px; padding-bottom: 60px; }
+.trama {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, var(--celda));
+  --celda: min(171px, 11.875vw);
+}
+.trama .rombo { width: var(--celda); }
+.prueba-texto { margin: 0 0 0 calc(var(--col2) + 3.7%); padding-top: calc(var(--celda-y) + 190px); --celda-y: min(651px, 45.2vw); }
+
+/* =========================================================================
+   ABOUT
+   ========================================================================= */
+.version { min-height: 1000px; padding-bottom: 40px; }
+.version-textos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  gap: 0 24px;
+  margin-top: 560px;
+  width: 50%;
+}
+
+/* Trituradora */
+.trituradora {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 52%;
+  right: var(--m);
+  --maquina-top: 420px;
+  --maquina-ancho: min(542px, 100%);
+}
+.maquina {
+  position: absolute;
+  top: var(--maquina-top);
+  left: 50%;
+  width: var(--maquina-ancho);
+  aspect-ratio: 542 / 141;
+  transform: translateX(-50%);
+  background: var(--negro);
+  z-index: 5;
+}
+.maquina-ranura {
+  position: absolute;
+  left: 0; right: 0;
+  top: 42%;
+  height: 1px;
+  background: #9a9a9a;
+}
+.maquina .rombo-icono {
+  position: absolute;
+  left: 50%;
+  top: 71%;
+  width: 20px;
+  transform: translate(-50%, -50%);
+  color: var(--blanco);
+}
+.maquina.is-funcionando { animation: vibra 0.11s linear infinite; }
+@keyframes vibra {
+  0%, 100% { transform: translateX(-50%); }
+  25% { transform: translate(calc(-50% - 1.5px), 0.5px); }
+  75% { transform: translate(calc(-50% + 1.5px), -0.5px); }
+}
+.retrato {
+  position: absolute;
+  left: 0; top: 0;
+  height: var(--retrato-alto, 380px);
+  width: auto;
+  max-width: none;
+  z-index: 6;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+}
+.retrato.is-listo { opacity: 1; }
+.retrato.is-arrastrando { cursor: grabbing; }
+.fragmentos { position: absolute; inset: 0; pointer-events: none; } /* sin z-index: cada trozo decide si va delante o detrás de la máquina */
+.fragmento {
+  position: absolute;
+  left: 0; top: 0;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 4;                 /* detrás de la máquina */
+}
+.fragmento.is-arrastrando { cursor: grabbing; z-index: 8; }  /* delante mientras lo arrastras */
+.fragmento canvas { display: block; width: 100%; height: 100%; }
+.trituradora-pista {
+  position: absolute;
+  left: 50%;
+  top: 0;               /* lo coloca trituradora.js justo debajo de la máquina */
+  transform: translateX(-50%);
+  font-size: 13px;
+  white-space: nowrap;
+  color: #8a8a8a;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+/* Experiencia */
+.experiencia { padding-bottom: 60px; min-height: 1000px; }
+.linea-tiempo {
+  position: relative;
+  margin: 315px 0 0 calc(45.36% - 8px);
+  padding: 100px 0 0 0;
+}
+.linea-tiempo::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--blanco);
+}
+.puesto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 0 0 70px calc(5.5% + 16px);
+}
+.puesto:last-child { padding-bottom: 0; }
+.puesto .rombo-icono {
+  position: absolute;
+  left: 0; top: -2px;
+  width: 17px;
+  color: var(--blanco);
+}
+.puesto-empresa { font-size: 14px; margin-top: 6px; }
+.puesto-fecha { justify-self: start; }
+.puesto .texto { margin-top: 34px; grid-column: 1; }
+
+/* Habilidades */
+.habilidades { min-height: 1000px; padding-bottom: 60px; }
+.escalera {
+  position: absolute;
+  left: 10px;
+  top: 285px;
+  display: grid;
+  grid-template-columns: repeat(3, var(--celda));
+  --celda: min(186px, 12.9vw);
+}
+.escalera .rombo { width: var(--celda); }
+.skills { margin: 395px 0 0 var(--col2); }
+.skill-grupo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.skill-grupo + .skill-grupo { margin-top: 36px; }
+.skill-grupo ul { list-style: none; margin: 30px 0 0; padding: 0; }
+
+/* =========================================================================
+   EXPLORA
+   ========================================================================= */
+.explora { padding-bottom: 120px; }
+.explora-cuerpo { display: flex; margin-top: 130px; }
+.categorias { width: var(--col2); flex: none; padding-top: 6px; }
+.categorias ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.categorias button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1.08;
+}
+.collage { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-left: -3.6%; }
+.collage-col { display: flex; flex-direction: column; gap: 30px; align-items: flex-end; }
+.collage-col--b { padding-top: var(--offset-b, 700px); }
+.collage-item { display: block; width: var(--w, 100%); }
+.collage-item .media { width: 100%; aspect-ratio: var(--ratio, 4/5); }
+.collage-item { transition: opacity 0.35s; }
+.collage-item .media > * { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+
+/* =========================================================================
+   DETALLE DE PROYECTO
+   ========================================================================= */
+.detalle { padding-bottom: 120px; }
+.det-intro { display: grid; grid-template-columns: 1fr 56.2%; gap: 24px; margin-top: 190px; align-items: end; }
+.det-intro .media { aspect-ratio: 790 / 590; }
+.det-concepto { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 100px 0 0 var(--col2); }
+.det-concepto .subtitulo { grid-column: 1 / -1; margin-bottom: 18px; }
+.det-carteles { display: grid; grid-template-columns: repeat(3, 26%); justify-content: space-between; margin: 90px 0 0 2.2%; }
+.det-carteles .media { aspect-ratio: 361 / 539; }
+.det-ancha { margin-top: 80px; aspect-ratio: 1352 / 920; }
+.det-linea { border: 0; border-top: 1px solid var(--linea); margin: 30px 0 0; }
+.det-mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 50px; }
+.det-mosaico .grande { aspect-ratio: 664 / 905; }
+.det-mosaico .apiladas { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; }
+.det-mas { margin-top: 140px; }
+.det-mas-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 230px; }
+.det-mas-fila .media { aspect-ratio: 321 / 452; }
+.det-mas-fila p { margin-top: 8px; }
+.det-mas-fila a:hover .btn-label { text-decoration-color: currentColor; }
+
+/* =========================================================================
+   TABLET (≤ 1024 px)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  :root { --col2: 50%; }
+  .hero { min-height: 0; }
+  .hero-figura { margin-top: 90px; }
+  .prueba { min-height: 0; }
+  .version-textos { width: 100%; grid-template-columns: 1fr 1fr; }
+  .experiencia, .habilidades { min-height: 0; }
+  .linea-tiempo { margin: 120px 0 0 0; padding-top: 40px; }
+  .puesto { grid-template-columns: 1fr auto; padding-left: 40px; }
+  .habilidades .skills { margin-top: 160px; }
+}
+
+/* =========================================================================
+   MÓVIL (≤ 760 px)
+   ========================================================================= */
+@media (max-width: 760px) {
+  :root { --t-texto: 16px; }
+  body { font-size: 16px; }
+  .site-header {
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+    padding-top: 14px;
+  }
+  .brand { grid-column: 1 / -1; }
+  .nav-proyectos { justify-self: start; }
+  .texto { max-width: none; }
+
+  /* Home */
+  .hero-figura { margin: 70px auto 0; width: 260px; }
+  .hero-figura .marco { width: 260px; }
+  .hero-foto { width: 168px; height: 264px; }
+  .hero-texto { margin: 36px 0 0 0; }
+  .carrusel { --c-ancho: 54vw; }
+  .carrusel-nombre { margin-top: 50px; }
+  .carrusel-desc { margin-top: 40px; }
+  .trama { position: relative; margin: 40px calc(var(--m) * -1) 0 auto; width: max-content; --celda: 21vw; }
+  .prueba-texto { margin: 40px 0 0; padding-top: 0; }
+
+  /* About */
+  .version { min-height: 0; }
+  .trituradora {
+    position: relative;
+    left: auto; right: auto;
+    height: 690px;
+    margin-top: 30px;
+    --maquina-top: 330px;
+    --maquina-ancho: 100%;
+    --retrato-alto: 300px;
+  }
+  .version-textos { margin-top: 10px; grid-template-columns: 1fr; gap: 1.1em 0; }
+  .linea-tiempo { margin-top: 60px; }
+  .puesto { grid-template-columns: 1fr; padding-left: 36px; }
+  .puesto-fecha { margin-top: 10px; }
+  .puesto .texto { margin-top: 18px; }
+  .escalera { position: relative; left: auto; top: auto; margin: 50px 0 0 -6px; --celda: 26vw; }
+  .habilidades .skills { margin: 50px 0 0; }
+  .skill-grupo ul { margin-top: 0; }
+
+  /* Explora */
+  .explora-cuerpo { flex-direction: column; margin-top: 50px; }
+  .categorias { width: 100%; }
+  .categorias ul { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .collage { margin: 40px 0 0; grid-template-columns: 1fr; }
+  .collage-col { align-items: stretch; gap: 20px; }
+  .collage-col--b { padding-top: 20px; }
+  .collage-item { width: 100%; }
+
+  /* Detalle */
+  .det-intro { grid-template-columns: 1fr; margin-top: 50px; }
+  .det-intro .media { order: -1; }
+  .det-concepto { grid-template-columns: 1fr; margin: 60px 0 0; gap: 1.1em; }
+  .det-concepto .subtitulo { margin-bottom: 0; }
+  .det-carteles { grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 50px 0 0; }
+  .det-ancha { margin-top: 40px; }
+  .det-mosaico { grid-template-columns: 1fr; gap: 10px; }
+  .det-mosaico .apiladas { gap: 10px; }
+  .det-mosaico .apiladas .media { aspect-ratio: 664 / 440; }
+  .det-mas { margin-top: 80px; }
+  .det-mas-fila { grid-template-columns: 1fr 1fr; margin-top: 40px; gap: 24px 12px; }
+}
+
+/* =========================================================================
+   PANTALLAS (escritorio, ≥ 1025 px)
+   Cada sección ocupa una pantalla, como los frames de Figma (1440 × 1024):
+   el título arriba y el contenido apoyado abajo, todo visible sin scroll.
+   Los elementos grandes se reducen si la ventana es más baja.
+   ========================================================================= */
+@media (min-width: 1025px) {
+  :root { --cab: 62px; }
+  .site-header { height: var(--cab); padding: 0; align-items: center; }
+
+  .pantalla {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .pantalla--primera {
+    min-height: calc(100vh - var(--cab));
+    min-height: calc(100svh - var(--cab));
+  }
+  .abajo { margin-top: auto; }
+
+  /* Home · hero */
+  .hero { padding-bottom: 28px; --marco-w: clamp(170px, calc((100svh - 450px) * 0.788), 334px); }
+  .hero-figura { width: var(--marco-w); margin: 40px 0 0 calc(60% - var(--marco-w) / 2); }
+  .hero-figura .marco { width: var(--marco-w); }
+  .hero-foto { width: calc(var(--marco-w) * 0.647); height: calc(var(--marco-w) * 1.018); }
+  .hero-texto { margin-top: 30px; }
+  .hero-texto .btn { margin-top: 30px; }
+
+  /* Home · proyectos */
+  .proyectos { padding-bottom: 32px; }
+  .carrusel-zona { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .carrusel-nombre { margin-top: 10px; }
+  .carrusel-desc { margin-top: 26px; }
+  .proyectos .btn { margin-top: 26px; }
+
+  /* Home · prueba */
+  .prueba { padding-bottom: 40px; }
+  .trama { --celda: min(171px, 11.875vw, 16.7svh); }
+  .prueba-texto { padding-top: 0; }
+
+  /* About · mi versión */
+  .version { padding-bottom: 32px; }
+  .version-textos { margin-top: auto; }
+  .trituradora { --maquina-top: 44%; }
+  .retrato { height: min(380px, 34svh); }
+
+  /* About · experiencia */
+  .experiencia { padding-bottom: 40px; }
+  .linea-tiempo { margin-top: auto; padding-top: clamp(30px, 8svh, 100px); }
+
+  /* About · habilidades */
+  .habilidades { padding-bottom: 50px; }
+  .escalera { top: auto; bottom: 17px; --celda: min(186px, 12.9vw, 18.2svh); }
+  .skills { margin-top: auto; }
+
+  /* Detalle · primera pantalla */
+  .det-primera { padding-bottom: 39px; }
+  .det-intro { margin-top: auto; grid-template-columns: 1fr auto; }
+  .det-intro .media { width: min(56.2vw, 809px, calc((100svh - 330px) * 1.339)); }
+}

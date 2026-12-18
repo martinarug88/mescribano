@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto — Martina Escribano</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- IvyPresto Display (Adobe Fonts) -->
+  <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="detalle">
+  <header class="site-header">
+    <a class="brand" href="index.html">Martina Escribano</a>
+    <a class="nav-proyectos subraya" href="proyectos.html">[Proyectos]</a>
+    <nav class="nav-dcha" aria-label="Principal">
+      <a class="subraya" href="about.html">About</a>
+      <!-- Contacto: todavía no hay página. Cambia "#" por el enlace cuando esté. -->
+      <a class="subraya" href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Esta página se rellena sola con los datos de script.js (parte 1) (proyecto.html?p=slug) -->
+  <main>
+    <article class="section detalle">
+      <div class="det-primera pantalla pantalla--primera">
+      <h1 class="titulo det-titulo" data-revela></h1>
+      <div class="det-intro abajo">
+        <div>
+          <h2 class="subtitulo" data-revela>Brief</h2>
+          <p class="texto det-brief" data-revela style="margin-top:22px"></p>
+        </div>
+        <div class="media det-img" data-i="0"></div>
+      </div>
+      </div>
+      <div class="det-concepto">
+        <h2 class="subtitulo" data-revela>Concept</h2>
+        <div><p class="texto" data-revela data-c="0"></p><p class="texto" data-revela data-c="1"></p></div>
+        <div><p class="texto" data-revela data-c="2"></p></div>
+      </div>
+      <div class="det-carteles">
+        <div class="media det-img" data-i="1"></div>
+        <div class="media det-img" data-i="2"></div>
+        <div class="media det-img" data-i="3"></div>
+      </div>
+      <div class="media det-img det-ancha" data-i="4"></div>
+      <hr class="det-linea">
+      <div class="det-mosaico">
+        <div class="media det-img grande" data-i="5"></div>
+        <div class="apiladas">
+          <div class="media det-img" data-i="6"></div>
+          <div class="media det-img" data-i="7"></div>
+        </div>
+      </div>
+      <h2 class="titulo det-mas" data-revela>Más proyectos</h2>
+      <div class="det-mas-fila"></div>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
