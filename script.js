@@ -2,7 +2,7 @@
    SCRIPT.JS — Portfolio Martina Escribano
    Todo el JavaScript de la web, por partes:
    1. Datos de proyectos  2. Funciones comunes  3. Carrusel (Home)
-   4. Trituradora (Sobre mí)  5. Explora y detalle de proyecto
+   4. Trituradora (Sobre mí)  5. Explora, contacto y detalle de proyecto
    Cada parte solo se activa en la página donde está su sección.
    ========================================================================= */
 
@@ -15,6 +15,7 @@
    "bucle-01.jpg" (súbelo a la misma carpeta). Si lo dejas vacío ("") se ve
    un hueco gris provisional.
 
+   destacado        → true = sale en el carrusel de la Home
    portada          → imagen del carrusel y de Explora
    formatoPortada   → proporción de la portada en Explora (ancho/alto)
    imagenes[0]      → imagen principal del detalle (horizontal)
@@ -27,10 +28,9 @@ const CATEGORIAS = ["Branding", "Editorial", "UX UI", "Motion graphics", "Packag
 const LOREM_CORTO = "Lorem ipsum dolor sit amet consectetur.\nLibero odio dictumst nulla proin odio.";
 const LOREM = "Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate.";
 
-function proyecto(slug, nombre, categoria, formatoPortada) {
+function proyecto(slug, nombre, categoria, formatoPortada, destacado, anio = "2025") {
   return {
-    slug, nombre, categoria,
-    anio: "2025",
+    slug, nombre, categoria, anio, destacado,
     descripcion: LOREM_CORTO,
     brief: LOREM,
     concepto: [LOREM + " " + LOREM, LOREM],
@@ -41,15 +41,18 @@ function proyecto(slug, nombre, categoria, formatoPortada) {
 }
 
 // Nombres, categorías y años provisionales: cámbialos por los tuyos.
+// Para elegir qué sale en el carrusel, pon true o false en la columna "destacado".
+//        slug                    nombre                  categoría         proporción  destacado
 const PROYECTOS = [
-  proyecto("bucle", "Bucle", "Branding", "330/418"),
-  proyecto("trama", "Trama", "UX UI", "330/238"),
-  proyecto("el-arbolito-valiente", "El arbolito valiente", "Editorial", "330/330"),
-  proyecto("roots", "Roots", "Packaging", "330/250"),
-  proyecto("dale-cuerda", "Dale cuerda", "Branding", "330/500"),
-  proyecto("sorolla", "Sorolla", "UX UI", "330/400"),
-  proyecto("016", "016", "Editorial", "330/420"),
-  proyecto("proyecto-08", "Proyecto 08", "Motion graphics", "330/300"),
+  proyecto("bucle",                "Bucle",                "Branding",        "330/420", true),
+  proyecto("trama",                "Trama",                "UX UI",           "330/240", true),
+  proyecto("el-arbolito-valiente", "El arbolito valiente", "Editorial",       "330/330", true),
+  proyecto("roots",                "Roots",                "Packaging",       "330/250", false),
+  proyecto("dale-cuerda",          "Dale cuerda",          "Branding",        "330/500", true),
+  proyecto("sorolla",              "Sorolla",              "UX UI",           "330/400", true),
+  proyecto("que-no-te-consuma",    "Que no te consuma",    "Por definir",     "330/420", false),
+  proyecto("enigma",               "Enigma",               "Por definir",     "330/420", false),
+  proyecto("proyecto-08",          "Proyecto 08",          "Motion graphics", "330/300", false),
 ];
 
 
@@ -181,7 +184,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const nombreEl = document.querySelector(".carrusel-nombre");
   const descEl = document.querySelector(".carrusel-desc");
   const textos = [metaEl, nombreEl, descEl];
-  const N = PROYECTOS.length;
+  // Proyectos destacados. Si son pocos se repiten en el anillo para que
+  // nunca se vea saltar una tarjeta de un extremo a otro.
+  const DESTACADOS = PROYECTOS.filter((p) => p.destacado);
+  const LISTA = DESTACADOS.length ? DESTACADOS : PROYECTOS;
+  const ANILLO = [];
+  while (ANILLO.length < 8) ANILLO.push(...LISTA);
+  const N = ANILLO.length;
 
   /* Ajustes ------------------------------------------------------------- */
   const CAMBIO_IMAGEN_MS = 1800; // cada cuánto cambia la imagen del rombo central
@@ -200,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   /* Crear tarjetas ------------------------------------------------------ */
-  const tarjetas = PROYECTOS.map((p, i) => {
+  const tarjetas = ANILLO.map((p, i) => {
     const t = document.createElement("a");
     t.className = "carrusel-tarjeta";
     t.href = `proyecto.html?p=${encodeURIComponent(p.slug)}`;
@@ -273,11 +282,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function actualizarTextos() {
-    const p = PROYECTOS[activo];
+    const p = ANILLO[activo];
     textos.forEach((el) => (el.style.opacity = 0));
     clearTimeout(actualizarTextos._t);
     actualizarTextos._t = setTimeout(() => {
-      metaEl.textContent = `${String(activo + 1).padStart(2, "0")} — [${p.categoria}] — [${p.anio}]`;
+      metaEl.textContent = `${String(PROYECTOS.indexOf(p) + 1).padStart(2, "0")} — [${p.categoria}] — [${p.anio}]`;
       nombreEl.textContent = p.nombre;
       descEl.textContent = p.descripcion;
       textos.forEach((el) => (el.style.opacity = 1));
@@ -801,31 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------------- EXPLORA ---------------- */
   if (pagina === "proyectos") {
-    const lista = document.querySelector(".categorias ul");
     const columnas = [...document.querySelectorAll(".collage-col")];
-    let filtro = null; // null = Todos
-
-    // Botones: Todos + categorías
-    ["Todos", ...CATEGORIAS].forEach((cat) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<button type="button" class="subraya">${cat}</button>`;
-      const b = li.firstChild;
-      b.addEventListener("click", () => {
-        filtro = cat === "Todos" || filtro === cat ? null : cat;
-        marcar();
-        pintar();
-      });
-      lista.appendChild(li);
-    });
-    function marcar() {
-      lista.querySelectorAll("button").forEach((b) => {
-        const on = filtro ? b.textContent === filtro : b.textContent === "Todos";
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on);
-      });
-    }
-
-    // Una pieza por proyecto, con su pie de foto
     const piezas = PROYECTOS.map((p, i) => {
       const a = document.createElement("a");
       a.className = "collage-item";
@@ -833,28 +818,33 @@ document.addEventListener("DOMContentLoaded", () => {
       a.setAttribute("aria-label", p.nombre);
       a.innerHTML =
         `<div class="media" style="aspect-ratio:${p.formatoPortada || "330/420"}">${mediaHTML(p.portada, p.nombre, i)}</div>` +
-        `<p class="texto"><span class="btn-label">${dosCifras(i + 1)} — ${p.nombre}</span></p>` +
-        `<p class="meta">[${p.categoria}] [${p.anio}]</p>`;
-      a._p = p;
+        `<p class="texto"><span class="btn-label">${p.nombre}</span></p>`;
       return a;
     });
-
     // Reparte en orden por las 3 columnas (en móvil, todo en una)
     function pintar() {
-      const visibles = piezas.filter((el) => !filtro || el._p.categoria === filtro);
       const movil = window.matchMedia("(max-width: 760px)").matches;
       columnas.forEach((c) => (c.innerHTML = ""));
-      visibles.forEach((el, k) => {
-        columnas[movil ? 0 : k % 3].appendChild(el);
-        el.style.opacity = 0;
-        setTimeout(() => (el.style.opacity = 1), 40 + k * 50);
-      });
+      piezas.forEach((el, k) => columnas[movil ? 0 : k % 3].appendChild(el));
     }
-
-    marcar();
     pintar();
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(pintar, 200); });
+  }
+
+  /* ---------------- CONTACTO ----------------
+     Mientras el formulario tenga data-sin-envio no manda nada: solo avisa.
+     Cuando tengas Formspree, pon su dirección en action="" del <form>
+     (contacto.html) y borra data-sin-envio. */
+  if (pagina === "contacto") {
+    const form = document.querySelector(".formulario");
+    const aviso = document.querySelector(".formulario-aviso");
+    if (form && form.hasAttribute("data-sin-envio")) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        aviso.textContent = "Formulario en construcción: de momento escríbeme a mescribano.creations@gmail.com";
+      });
+    }
   }
 
   /* ---------------- DETALLE ---------------- */
@@ -865,6 +855,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.title = `${p.nombre} — Martina Escribano`;
     document.querySelector(".det-titulo").textContent = p.nombre;
+    document.querySelector(".det-meta").textContent = `${dosCifras(idx + 1)} — [${p.categoria}] — [${p.anio}]`;
     document.querySelector(".det-brief").textContent = p.brief;
     document.querySelectorAll("[data-c]").forEach((el) => (el.textContent = p.concepto[+el.dataset.c] || ""));
     document.querySelectorAll(".det-img").forEach((el) => {
@@ -881,8 +872,7 @@ document.addEventListener("DOMContentLoaded", () => {
       a.href = `proyecto.html?p=${encodeURIComponent(q.slug)}`;
       a.innerHTML =
         `<div class="media">${mediaHTML(q.portada, q.nombre, n)}</div>` +
-        `<p class="texto"><span class="btn-label">${dosCifras(n + 1)} — ${q.nombre}</span></p>` +
-        `<p class="meta">[${q.categoria}] [${q.anio}]</p>`;
+        `<p class="texto"><span class="btn-label">${q.nombre}</span></p>`;
       fila.appendChild(a);
     }
   }
