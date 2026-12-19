@@ -435,7 +435,8 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
   .pantalla { min-height: calc(100vh - var(--cab)); min-height: calc(100svh - var(--cab)); display: flex; flex-direction: column; scroll-margin-top: var(--cab); }
   .abajo { margin-top: auto; }
   .carrusel-zona { flex: 1; }
-  .escalera-inv { --celda: min(171px, 11.875vw, 16.7svh); }
+  /* la escalera nunca baja hasta los textos: encoge según el alto de la pantalla */
+  .escalera-inv { --celda: max(70px, min(171px, 11.875vw, calc((100svh - 400px) / 3.8))); }
   /* elementos grandes que se reducen si la ventana es baja */
   .hero { --marco-w: clamp(160px, calc((100svh - 480px) * 0.68), 272px); }
   .trama-seccion { --celda: min(171px, 11.875vw, 16.7svh); }
