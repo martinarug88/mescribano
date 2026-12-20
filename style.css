@@ -73,7 +73,7 @@ ul { list-style: none; padding: 0; }
   text-underline-offset: 0.18em;
   transition: text-decoration-color 0.2s;
 }
-.subraya:hover, a:hover .btn-label, .subraya[aria-current="page"], .subraya.is-active {
+.subraya:hover, a:hover .btn-label, button:hover .btn-label, button:focus-visible .btn-label, .subraya[aria-current="page"], .subraya.is-active {
   text-decoration-color: currentColor;
 }
 
@@ -447,6 +447,8 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
 .det-carteles { padding-top: 80px; }
 .det-carteles .media { aspect-ratio: 330 / 492; }
 .det-mas-fila { padding-top: 80px; }
+/* 5 proyectos en fila (tablet y ordenador) */
+@media (min-width: 761px) { .det-mas .det-mas-fila { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .det-mas-fila .media { aspect-ratio: 330 / 466; }
 .det-mas-fila .texto { margin-top: 10px; line-height: 1.2; }
 .det-mas-fila .meta { margin-top: 2px; }
@@ -497,7 +499,7 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .det-mas { padding-top: 28px; height: calc(100vh - var(--cab)); height: calc(100svh - var(--cab)); min-height: 0 !important; }
   .det-mas .det-mas-zona { flex: 1; min-height: 0; margin-top: clamp(48px, 9svh, 96px); container-type: size; display: flex; align-items: flex-end; }
   .det-mas-zona .det-mas-fila { width: 100%; padding-top: 0;
-    grid-template-columns: repeat(4, min(calc((100% - 3 * var(--g)) / 4), calc((100cqh - 40px) * 330 / 466))); }
+    grid-template-columns: repeat(5, min(calc((100% - 4 * var(--g)) / 5), calc((100cqh - 40px) * 330 / 466))); }
   .det-mas-fila .texto { margin-top: 10px; }
   .det-mas .pie { margin-top: 36px; }
 }
@@ -523,7 +525,7 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .retrato { height: min(440px, 44svh); }
   .det-principal { width: min(100%, calc((100svh - 366px) * 1.336)); }
   .det-carteles { grid-template-columns: repeat(4, minmax(0, min(330px, calc((100svh - 510px) * 0.67)))); }
-  .det-mas-fila { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .det-mas-fila { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* Pantallas bajas de ordenador (portátiles): la foto se hace más pequeña y
@@ -599,5 +601,169 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .grupo-lista { padding-left: 0; }
   .pie { row-gap: 8px; }
   .det-mas-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .det-mas-fila > a:nth-child(n+5) { display: none; } /* en móvil, 2 × 2 */
   .det-carteles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; }
+}
+
+/* =========================================================================
+   MENÚ DE MÓVIL (botón «Menú» + panel). En tablet y ordenador no existe.
+   ========================================================================= */
+.menu-boton, .menu-panel { display: none; }
+
+/* =========================================================================
+   MÓVIL v2 (≤ 760 px) — rediseño de los wireframes móviles de Figma
+   (Android Compact, 412 × 917). Va al final para mandar sobre lo anterior.
+   ========================================================================= */
+@media (max-width: 760px) {
+  /* --- Cabecera: nombre a la izquierda y «Menú» a la derecha, en una fila --- */
+  :root { --cab: 46px; }
+  .cabecera { grid-template-columns: 1fr auto; grid-template-rows: auto; row-gap: 0; align-items: baseline; }
+  .marca { grid-column: 1; }
+  .menu-proyectos, .menu-dcha { display: none; }
+  .menu-boton {
+    display: block; justify-self: end;
+    background: none; border: 0; padding: 8px 0 8px 16px; margin: 0;
+    font: inherit; font-size: 16px; line-height: 1.2; color: inherit; cursor: pointer;
+  }
+
+  /* --- Panel del menú: caja negra arriba a la derecha que se despliega desde la esquina --- */
+  .menu-panel {
+    display: block;
+    position: fixed; top: 8px; right: 8px; z-index: 70;
+    width: 213px; min-height: 199px;
+    padding: 42px 17px 36px;
+    background: var(--negro); color: var(--blanco);
+    clip-path: inset(0 0 100% 100%);
+    visibility: hidden;
+    transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.55s;
+  }
+  .menu-panel.is-abierto {
+    clip-path: inset(0);
+    visibility: visible;
+    transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+  .menu-cerrar {
+    position: absolute; top: 12px; right: 12px;
+    width: 30px; height: 30px; padding: 8px;
+    background: none; border: 0; color: inherit; cursor: pointer;
+  }
+  .menu-cerrar svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+  .menu-marca { display: block; font-family: var(--f-titulo); font-size: 15px; line-height: 1.1; text-transform: uppercase; letter-spacing: -0.01em; }
+  .menu-lista { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 32px; font-size: 16px; line-height: 1.2; }
+  /* los elementos del panel aparecen uno detrás de otro */
+  .menu-cerrar, .menu-marca, .menu-lista a {
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-panel.is-abierto .menu-cerrar,
+  .menu-panel.is-abierto .menu-marca,
+  .menu-panel.is-abierto .menu-lista a { opacity: 1; transform: none; }
+  .menu-panel.is-abierto .menu-cerrar { transition-delay: 0.12s; }
+  .menu-panel.is-abierto .menu-marca { transition-delay: 0.16s; }
+  .menu-panel.is-abierto .menu-lista a:nth-child(1) { transition-delay: 0.22s; }
+  .menu-panel.is-abierto .menu-lista a:nth-child(2) { transition-delay: 0.28s; }
+  .menu-panel.is-abierto .menu-lista a:nth-child(3) { transition-delay: 0.34s; }
+
+  /* --- Pie: una sola fila, línea a todo el ancho y sin el «©2026» --- */
+  .pie {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m));
+    padding: 18px 42px 16px;
+    border-top-color: var(--negro);
+    font-size: 14px;
+  }
+  .pie > span:last-child { display: none; }
+  .seccion--negra .pie { border-top-color: rgba(255, 255, 255, 0.3); }
+
+  /* --- Secciones que ocupan una pantalla entera (lo de dentro, repartido) --- */
+  .hero, .proyectos, .trama-seccion, .version, .experiencia, .habilidades, .contacto-intro, .escribeme {
+    min-height: calc(100vh - var(--cab)); min-height: calc(100svh - var(--cab));
+    display: flex; flex-direction: column;
+  }
+  .hero > .abajo, .trama-seccion > .abajo, .experiencia > .abajo, .contacto-intro > .abajo, .escribeme > .abajo { margin-top: auto; }
+
+  /* --- INICIO --- */
+  .hero { padding-top: 37px; padding-bottom: 46px; }
+  .hero-abajo { margin-top: auto; row-gap: 0; }
+  .carrusel-info, .cierre, .contacto-textos, .formulario { row-gap: 0; }
+  .hero-figura { --marco-w: 230px; margin: 40px 12px 59px auto; }
+  .hero-col .texto { max-width: 320px; }
+  .hero-col .btn { margin-top: 14px; }
+  .hero-meta { margin-top: 32px; }
+
+  .proyectos .etiqueta { padding-top: 30px; }
+  .proyectos { padding-bottom: 52px; }
+  .proyectos .carrusel-zona { flex: 1; padding: 20px 0; }
+  .carrusel-titulo .carrusel-nombre { margin-top: 6px; }
+  .carrusel-desc { max-width: 342px; margin-top: 16px; }
+  .carrusel-col .btn { margin-top: 22px; }
+
+  .trama-seccion { --celda: 28.4vw; padding-top: calc(var(--celda) * 3.81 + 40px); }
+  .trama { grid-template-columns: repeat(3, var(--celda)); top: -6px; }
+  .trama .rombo:nth-child(n+10) { display: none; }
+  .cierre { margin-top: auto; }
+  .cierre-col .texto { margin-top: 20px; }
+  .cierre-col .btn { margin-top: 22px; }
+  .trama-seccion .pie { margin-top: 65px; }
+
+  /* --- PROYECTOS (Explora) --- */
+  .explora { padding-top: 37px; }
+  .explora-cuerpo { margin-top: 28px; }
+
+  /* --- SOBRE MÍ --- */
+  .version-textos .parrafos:first-child p:first-child { font-size: 18px; line-height: 1.1; text-transform: uppercase; margin-bottom: 16px; }
+  .version { padding-top: 13px; padding-bottom: 62px; }
+  .trituradora { height: 396px; margin-top: 0; --maquina-top: 278px; --retrato-alto: 290px; }
+  .maquina { width: 268px; }
+  .trituradora-pista { top: calc(var(--maquina-top) + 34px); font-size: 14px; }
+  .version-textos { margin-top: 26px; row-gap: 14px; }
+  .version-textos .parrafos p + p { margin-top: 14px; }
+
+  .experiencia { padding-top: 28px; padding-bottom: 60px; }
+  .puestos { padding-top: 40px; row-gap: 48px; }
+  .puesto { row-gap: 8px; }
+  .puesto > .texto:last-child { max-width: 300px; }
+
+  .habilidades { padding-top: 36px; }
+  .habilidades .grupos { margin-top: 0; }
+
+  /* --- CONTACTO --- */
+  .contacto-intro { padding-top: 37px; padding-bottom: 31px; }
+  .escalera-inv {
+    --celda: 27.4vw;
+    margin: 30px 0 0 auto;
+    grid-template-columns: repeat(3, var(--celda));
+    grid-auto-rows: calc(var(--celda) * 1.15);
+  }
+  .escalera-inv > :nth-child(4n + 1) { display: none; }
+  .contacto-textos { margin-top: 40px; }
+  .contacto-col3 .texto + .texto { margin-top: 0; }
+  .contacto-col4 { margin-top: 16px; }
+  .contacto-directo { margin-top: 16px; font-size: 16px; line-height: 1.3; }
+
+  .escribeme { padding-top: 36px; }
+  .formulario { margin-top: auto; padding-top: 40px; }
+  .campo { margin-bottom: 24px; }
+  .campo .meta { font-size: 16px; line-height: 1.3; margin-bottom: 10px; }
+  .campo textarea { height: 125px; }
+  .btn--form { margin-top: 0; }
+  .escribeme .pie { margin-top: 54px; } /* + el hueco del aviso del formulario = 83 */
+
+  /* --- DETALLE DE PROYECTO --- */
+  .det-primera { padding-top: 24px; padding-bottom: 0; }
+  .det-cuerpo .det-par, .det-cuerpo > .det-bloque { margin-top: 15px; }
+  .det-intro { margin-top: 24px; row-gap: 24px; }
+  .det-bloque { margin-top: 15px; row-gap: 12px; }
+  .det-bloque .parrafos p + p { margin-top: 12px; }
+  .det-cuerpo .lienzo { margin-top: 12px; }
+  .det-cuerpo .det-par .det-par-fotos { margin-top: 55px; }
+  .no-movil, .lienzo[data-movil="no"] { display: none !important; }
+  .det-mas { padding-top: 49px; }
+  .det-mas .det-mas-zona { margin-top: 28px; }
+  .det-mas-fila { padding-top: 0; column-gap: 12px; row-gap: 24px; }
+  .det-mas-fila .texto { margin-top: 6px; font-size: 14px; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .menu-panel, .menu-panel.is-abierto, .menu-cerrar, .menu-marca, .menu-lista a { transition: none !important; }
 }

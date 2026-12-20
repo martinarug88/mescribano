@@ -7,9 +7,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
+  <!-- Tipografías: se piden lo antes posible para que la animación de los textos no espere -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-bold.otf" as="font" type="font/otf" crossorigin>
   <!-- IvyPresto Display (Adobe Fonts) -->
   <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-pagina="proyecto">
   <!-- Menú fijo -->
@@ -20,7 +25,19 @@
       <a class="subraya" href="about.html">Sobre mí</a>
       <a class="subraya" href="contacto.html">Contacto</a>
     </nav>
+    <!-- Solo en móvil: botón que abre el panel del menú -->
+    <button class="menu-boton subraya" type="button" aria-expanded="false" aria-controls="menu-movil">Menú</button>
   </header>
+  <!-- Panel del menú en móvil (se abre arriba a la derecha) -->
+  <div class="menu-panel" id="menu-movil" aria-label="Menú" aria-hidden="true">
+    <button class="menu-cerrar" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    <a class="menu-marca" href="index.html">Martina Escribano</a>
+    <nav class="menu-lista" aria-label="Menú móvil">
+      <a class="subraya" href="proyectos.html" aria-current="page">Proyectos</a>
+      <a class="subraya" href="about.html">Sobre mí</a>
+      <a class="subraya" href="contacto.html">Contacto</a>
+    </nav>
+  </div>
 
   <main>
     <article>
@@ -33,7 +50,7 @@
             <h2 class="subtitulo" data-revela>Brief</h2>
             <p class="texto det-brief" data-revela>Crear la identidad visual de un festival de diseño en Madrid y un spot que promocione el evento.</p>
           </div>
-          <div class="media det-principal"><video src="bucle-spot.mp4" poster="bucle-spot-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Bucle"></video><div class="video-controles"><button class="video-boton pausa" type="button">[Pausa]</button></div></div>
+          <div class="media det-principal"><video src="bucle-spot.mp4" poster="bucle-spot-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="Bucle"></video><div class="video-controles"><button class="video-boton pausa" type="button">[Pausa]</button></div></div>
         </div>
       </section>
 
@@ -55,14 +72,14 @@
       </div>
       <div class="lienzo lienzo--sola" style="aspect-ratio:1392/566;--fila-h:566;--hueco:446">
         <div class="media lienzo-pieza" style="left:19.684%;top:0.000%;width:39.511%;height:100.000%;--ar:550/566"><img src="bucle-04.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
-        <div class="media lienzo-pieza" style="left:60.560%;top:0.000%;width:39.440%;height:100.000%;--ar:549/566"><img src="bucle-05.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
+        <div class="media lienzo-pieza no-movil" style="left:60.560%;top:0.000%;width:39.440%;height:100.000%;--ar:549/566"><img src="bucle-05.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
       </div>
       <div class="lienzo lienzo--sola" style="aspect-ratio:1392/934;--fila-h:934;--hueco:119">
         <div class="media lienzo-pieza" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%;--ar:1392/934"><img src="bucle-06.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
       </div>
-      <div class="lienzo lienzo--sola" style="aspect-ratio:1392/566;--fila-h:566;--hueco:424">
-        <div class="media lienzo-pieza" style="left:19.684%;top:0.000%;width:39.511%;height:100.000%;--ar:550/566"><img src="bucle-07.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
-        <div class="media lienzo-pieza" style="left:60.560%;top:0.000%;width:39.440%;height:100.000%;--ar:549/566"><img src="bucle-08.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
+      <div class="lienzo lienzo--sola" data-movil="no" style="aspect-ratio:1392/566;--fila-h:566;--hueco:424">
+        <div class="media lienzo-pieza no-movil" style="left:19.684%;top:0.000%;width:39.511%;height:100.000%;--ar:550/566"><img src="bucle-07.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
+        <div class="media lienzo-pieza no-movil" style="left:60.560%;top:0.000%;width:39.440%;height:100.000%;--ar:549/566"><img src="bucle-08.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
       </div>
       <div class="lienzo lienzo--sola" style="aspect-ratio:1392/934;--fila-h:934;--hueco:119">
         <div class="media lienzo-pieza" style="left:-0.072%;top:0.000%;width:100.072%;height:100.000%;--ar:1393/934"><img src="bucle-09.jpg" alt="Bucle" loading="lazy" draggable="false"></div>
@@ -78,6 +95,7 @@
           <a href="que-no-te-consuma.html"><div class="media"><img src="que-no-te-consuma-portada.jpg" alt="Que no te consuma" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Que no te consuma</span></p></a>
           <a href="ohno-diary.html"><div class="media"><img src="ohno-diary-portada.jpg" alt="OHNO Diary" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">OHNO Diary</span></p></a>
           <a href="dar-cuerda.html"><div class="media"><img src="dar-cuerda-portada.jpg" alt="Dar cuerda" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Dar cuerda</span></p></a>
+          <a href="evelyn.html"><div class="media"><img src="evelyn-portada.jpg" alt="Evelyn" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Evelyn</span></p></a>
           </div>
         </div>
       <!-- Pie: cuando tengas LinkedIn, cambia el <span> por <a class="subraya" href="TU-ENLACE" target="_blank" rel="noopener">[LinkedIn]</a> -->
@@ -91,6 +109,6 @@
     </article>
   </main>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

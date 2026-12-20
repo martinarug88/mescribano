@@ -7,9 +7,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
+  <!-- Tipografías: se piden lo antes posible para que la animación de los textos no espere -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-bold.otf" as="font" type="font/otf" crossorigin>
   <!-- IvyPresto Display (Adobe Fonts) -->
   <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-pagina="contacto">
   <!-- Menú fijo -->
@@ -20,7 +25,19 @@
       <a class="subraya" href="about.html">Sobre mí</a>
       <a class="subraya" href="contacto.html" aria-current="page">Contacto</a>
     </nav>
+    <!-- Solo en móvil: botón que abre el panel del menú -->
+    <button class="menu-boton subraya" type="button" aria-expanded="false" aria-controls="menu-movil">Menú</button>
   </header>
+  <!-- Panel del menú en móvil (se abre arriba a la derecha) -->
+  <div class="menu-panel" id="menu-movil" aria-label="Menú" aria-hidden="true">
+    <button class="menu-cerrar" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    <a class="menu-marca" href="index.html">Martina Escribano</a>
+    <nav class="menu-lista" aria-label="Menú móvil">
+      <a class="subraya" href="proyectos.html">Proyectos</a>
+      <a class="subraya" href="about.html">Sobre mí</a>
+      <a class="subraya" href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+  </div>
 
   <main>
     <!-- 1. ¿IDEAS EN MENTE? -->
@@ -78,6 +95,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

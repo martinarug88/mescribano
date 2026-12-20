@@ -7,9 +7,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
+  <!-- Tipografías: se piden lo antes posible para que la animación de los textos no espere -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="grantha-sangam-mn-bold.otf" as="font" type="font/otf" crossorigin>
   <!-- IvyPresto Display (Adobe Fonts) -->
   <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-pagina="proyecto">
   <!-- Menú fijo -->
@@ -20,7 +25,19 @@
       <a class="subraya" href="about.html">Sobre mí</a>
       <a class="subraya" href="contacto.html">Contacto</a>
     </nav>
+    <!-- Solo en móvil: botón que abre el panel del menú -->
+    <button class="menu-boton subraya" type="button" aria-expanded="false" aria-controls="menu-movil">Menú</button>
   </header>
+  <!-- Panel del menú en móvil (se abre arriba a la derecha) -->
+  <div class="menu-panel" id="menu-movil" aria-label="Menú" aria-hidden="true">
+    <button class="menu-cerrar" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    <a class="menu-marca" href="index.html">Martina Escribano</a>
+    <nav class="menu-lista" aria-label="Menú móvil">
+      <a class="subraya" href="proyectos.html" aria-current="page">Proyectos</a>
+      <a class="subraya" href="about.html">Sobre mí</a>
+      <a class="subraya" href="contacto.html">Contacto</a>
+    </nav>
+  </div>
 
   <main>
     <article>
@@ -63,10 +80,11 @@
         <h2 class="titulo" data-revela>Explora<br>más proyectos</h2>
         <div class="abajo det-mas-zona">
           <div class="rejilla det-mas-fila">
+          <a href="dar-cuerda.html"><div class="media"><img src="dar-cuerda-portada.jpg" alt="Dar cuerda" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Dar cuerda</span></p></a>
+          <a href="evelyn.html"><div class="media"><img src="evelyn-portada.jpg" alt="Evelyn" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Evelyn</span></p></a>
+          <a href="el-arbolito-valiente.html"><div class="media"><img src="el-arbolito-valiente-portada.jpg" alt="El arbolito valiente" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">El arbolito valiente</span></p></a>
           <a href="bucle.html"><div class="media"><img src="bucle-portada.jpg" alt="Bucle" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Bucle</span></p></a>
           <a href="ilustraciones-armando.html"><div class="media"><img src="armando-portada.jpg" alt="Ilustraciones Armando" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Ilustraciones Armando</span></p></a>
-          <a href="que-no-te-consuma.html"><div class="media"><img src="que-no-te-consuma-portada.jpg" alt="Que no te consuma" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Que no te consuma</span></p></a>
-          <a href="dar-cuerda.html"><div class="media"><img src="dar-cuerda-portada.jpg" alt="Dar cuerda" loading="lazy" draggable="false"></div><p class="texto"><span class="btn-label">Dar cuerda</span></p></a>
           </div>
         </div>
       <!-- Pie: cuando tengas LinkedIn, cambia el <span> por <a class="subraya" href="TU-ENLACE" target="_blank" rel="noopener">[LinkedIn]</a> -->
@@ -80,6 +98,6 @@
     </article>
   </main>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
