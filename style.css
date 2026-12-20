@@ -445,7 +445,7 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
    Cada lienzo reproduce la composición del wireframe: las fotos se colocan
    en % del ancho, así la composición se mantiene a cualquier tamaño. */
 .det-cuerpo { padding-bottom: 40px; }
-.det-bloque, .lienzo { margin-top: min(calc(var(--hueco) * 1px), calc(var(--hueco) / 14.4 * 1vw)); }
+.det-bloque, .lienzo, .det-par { margin-top: min(calc(var(--hueco) * 1px), calc(var(--hueco) / 14.4 * 1vw)); }
 .det-bloque { align-items: start; }
 .det-bloque .subtitulo { grid-column: 1; }
 .det-c3 { grid-column: 3; }
@@ -454,6 +454,17 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 /* Cada fila se reduce (pegada a la izquierda) para verse entera en pantallas bajas */
 @media (min-width: 761px) {
   .lienzo { max-width: calc((100vh - var(--cab) - 80px) * 1392 / var(--fila-h)); max-width: calc((100svh - var(--cab) - 80px) * 1392 / var(--fila-h)); }
+  /* las fotos que van solas, sin texto, quedan centradas si se encogen */
+  .lienzo--sola { margin-left: auto; margin-right: auto; }
+}
+/* Texto + sus fotos en una sola pantalla (ordenador): el bloque mide lo que la
+   pantalla, el texto arriba y las fotos se reducen para caber en el hueco que
+   queda debajo, sin cortarse */
+@media (min-width: 1025px) {
+  .det-par { display: flex; flex-direction: column; height: calc(100vh - var(--cab)); height: calc(100svh - var(--cab)); padding: 36px 0 28px; }
+  .det-par .det-bloque { margin-top: 0; flex: none; }
+  .det-par-fotos { flex: 1; min-height: 0; margin-top: 36px; container-type: size; }
+  .det-par-fotos .lienzo { margin-top: 0; max-width: none; width: min(100%, calc(100cqh * 1392 / var(--fila-h))); }
 }
 .lienzo-pieza { position: absolute; }
 .det-principal video { background: #000; }
@@ -494,15 +505,12 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
   .det-mas-fila { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Pantallas bajas de ordenador (portátiles): la foto a la izquierda y el
-   texto con el botón a su derecha, para que todo se vea sin hacer scroll */
+/* Pantallas bajas de ordenador (portátiles): la foto se hace más pequeña y
+   los márgenes se ajustan para que el texto y el botón «Sobre mí» se vean
+   debajo de ella sin hacer scroll */
 @media (min-width: 1025px) and (max-height: 819px) {
-  .hero { --marco-w: clamp(140px, calc((100svh - 430px) / 1.27), 272px); }
-  .hero-col { grid-column: 3 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); align-items: end; }
-  .hero-figura { grid-column: 1; grid-row: 1 / span 2; margin: 0 auto; }
-  .hero-col { grid-template-rows: 1fr auto; }
-  .hero-col > .texto { grid-column: 2; grid-row: 1; align-self: end; }
-  .hero-col > .btn { grid-column: 2; grid-row: 2; justify-self: start; }
+  .hero { --marco-w: clamp(110px, calc((100svh - 545px) / 1.27), 272px); padding-bottom: 22px; }
+  .hero-figura { margin: 14px auto 18px; }
 }
 
 /* =========================================================================

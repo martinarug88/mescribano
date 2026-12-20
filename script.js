@@ -196,23 +196,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const textos = [metaEl, nombreEl]; // el texto de la derecha es fijo (está en index.html)
   // Proyectos destacados. Si son pocos se repiten en el anillo para que
   // nunca se vea saltar una tarjeta de un extremo a otro.
-  const ANILLO = [];
-  while (ANILLO.length < 8) ANILLO.push(...PROYECTOS);
+  // Cada proyecto sale una sola vez
+  const ANILLO = PROYECTOS;
   const N = ANILLO.length;
 
   /* Ajustes ------------------------------------------------------------- */
   const SUAVIDAD = 0.085;        // 0–1: más alto = se recoloca más rápido
-  const INERCIA = 260;           // cuánto sigue girando al soltar
   const PERSPECTIVA = 3;         // profundidad de la cámara, en anchos de rombo
 
   /* Camino en 3D según la distancia al centro (0, 1, 2, 3, 4).
      x y z en anchos de rombo (z negativo = hacia el fondo), r = giro en grados */
+  /* Posición en el espacio 3D según la distancia al centro (0 = centro, 1 = al lado…).
+     Cuanto más lejos del centro, más al fondo (z) y más girada: así la tarjeta de
+     al lado entra al centro sin cruzarse nunca con otra. x y z en anchos de rombo,
+     r = giro en grados, o = opacidad. Al dar la vuelta (distancia 2,5) es invisible. */
   const CAMINO = [
     { x: 0, z: 0, r: 0, o: 1 },
-    { x: 1.12, z: -2.45, r: 14, o: 1 },
-    { x: 1.95, z: -0.3, r: 36, o: 1 },
-    { x: 3.0, z: -1.7, r: 62, o: 0.85 },
-    { x: 3.3, z: -2.6, r: 80, o: 0 },
+    { x: 1.18, z: -1.15, r: 30, o: 1 },
+    { x: 2.1, z: -2.4, r: 52, o: 0.8 },
+    { x: 2.55, z: -3.1, r: 64, o: 0 },
   ];
 
   /* Crear tarjetas ------------------------------------------------------ */
@@ -255,11 +257,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const mod = (n, m) => ((n % m) + m) % m;
 
   function interpolar(a) {
-    a = Math.min(a, CAMINO.length - 1);
-    const i = Math.min(Math.floor(a), CAMINO.length - 2);
-    const f = a - i;
-    // curva suave entre puntos del camino
-    const s = f * f * (3 - 2 * f);
+    // entre 2 y 2,5 se desvanece (2,5 es justo donde da la vuelta)
+    const t = a <= 2 ? a : 2 + Math.min(1, (a - 2) / 0.5);
+    const i = Math.min(Math.floor(t), CAMINO.length - 2);
+    const f = t - i;
+    const s = f * f * (3 - 2 * f); // curva suave entre puntos del camino
     const A = CAMINO[i], B = CAMINO[i + 1];
     const mezcla = (k) => A[k] + (B[k] - A[k]) * s;
     return { x: mezcla("x"), z: mezcla("z"), r: mezcla("r"), o: mezcla("o") };
@@ -335,7 +337,8 @@ document.addEventListener("DOMContentLoaded", () => {
     vel = 0.8 * vel + 0.2 * ((ultX - e.clientX) / unidad() / dt);
     ultX = e.clientX;
     ultT = ahora;
-    pos = pos0 - dx / unidad();
+    // como mucho una tarjeta por gesto, igual que en avea
+    pos = pos0 - Math.max(-1, Math.min(1, dx / unidad()));
     destino = pos;
   });
 
@@ -344,7 +347,12 @@ document.addEventListener("DOMContentLoaded", () => {
     idPuntero = null;
     arrastrando = false;
     cont.classList.remove("is-arrastrando");
-    if (seMovio) destino = Math.round(pos + vel * INERCIA);
+    if (seMovio) {
+      // basta con un arrastre corto o rápido para pasar a la siguiente
+      const movido = pos - pos0;
+      const paso = Math.abs(movido) > 0.15 || Math.abs(vel) > 0.0015 ? Math.sign(movido || vel) : 0;
+      destino = Math.round(pos0) + paso;
+    }
   };
   window.addEventListener("pointerup", soltar);
   window.addEventListener("pointercancel", (e) => {
