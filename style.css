@@ -163,15 +163,24 @@ p, .texto { text-wrap: pretty; }
 .ph { background: var(--ph, var(--gris-ph)); }
 .ph span { position: absolute; left: 10px; bottom: 9px; font-size: 12px; color: rgba(0, 0, 0, 0.45); }
 
-/* ---------- Aparición de textos (de arriba abajo) ---------- */
-html.js [data-revela] {
-  clip-path: inset(-30% -10% 100% -10%);
-  transform: translateY(-0.5em);
-  transition: clip-path 1s cubic-bezier(0.2, 0.7, 0.1, 1), transform 1s cubic-bezier(0.2, 0.7, 0.1, 1);
+/* ---------- Aparición de textos (de abajo arriba, línea a línea) ----------
+   Cada palabra va en una máscara (.w) y sube desde abajo; las palabras de una
+   misma línea suben a la vez y cada línea sale un poco después que la anterior
+   (--l = número de línea). Al terminar se quita la máscara. */
+html.js [data-revela] .w {
+  display: inline-block;
+  clip-path: inset(-0.45em -0.25em -0.12em -0.25em);
 }
-html.js [data-revela].is-visible { clip-path: inset(-30% -10% -30% -10%); transform: none; }
-/* Al terminar se quita el recorte del todo: evita los restos en Safari */
-html.js [data-revela].is-revelado { clip-path: none; transform: none; transition: none; }
+html.js [data-revela] .w > span {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--l, 0) * 85ms);
+}
+html.js [data-revela].is-visible .w > span { transform: none; }
+/* Al terminar se quita la máscara del todo (evita restos en Safari) */
+html.js [data-revela].is-revelado .w { clip-path: none; }
+html.js [data-revela].is-revelado .w > span { transform: none; transition: none; }
 
 /* ---------- Pie ---------- */
 .pie {
@@ -214,24 +223,22 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .carrusel.is-arrastrando { cursor: grabbing; }
 .carrusel-tarjeta {
   position: absolute; left: 50%; top: 50%;
-  width: var(--c-ancho, 300px);
-  aspect-ratio: 171 / 217;
+  width: var(--c-ancho, 260px);
+  aspect-ratio: 787 / 1125;          /* misma proporción que la foto del inicio */
   will-change: transform;
 }
-.carrusel-img { position: absolute; inset: 0; clip-path: var(--rombo); background: #7d7d7d; }
+.carrusel-img { position: absolute; inset: 0; background: #2a2a2a; }
 .carrusel-img .capa { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
 .carrusel-img .capa.is-activa { opacity: 1; }
 .carrusel-img .capa > img, .carrusel-img .capa > .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.carrusel-img img { filter: grayscale(1); transition: filter 0.45s; }
-@media (hover: hover) {
-  .carrusel-tarjeta:hover .carrusel-img img { filter: grayscale(0); }
-}
+/* proyectos que aún no tienen página: foto oscurecida */
+.carrusel-tarjeta.sin-enlace .carrusel-img img { filter: brightness(0.38); }
 .carrusel-img .ph span { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); white-space: nowrap; }
 /* Marco del hover: medido para que su borde interior caiga justo sobre el
    borde del rombo (solapa 1 px), sin rendija negra entre los dos. */
 .carrusel-tarjeta .marco {
   position: absolute; left: 50%; top: 50%;
-  width: 109.6%;
+  width: 127.06%;                     /* igual que el marco sobre la foto del inicio */
   transform: translate(-50%, -50%);
   color: var(--blanco);
   opacity: 0;
@@ -409,6 +416,10 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .collage-col { display: flex; flex-direction: column; gap: 22px; }
 .collage-item { display: block; transition: opacity 0.35s; }
 .collage-item.sin-enlace { cursor: default; }  /* proyectos que aún no tienen página */
+/* Próximamente: foto oscurecida, como deshabilitada */
+.collage-item.proximamente .media img { filter: brightness(0.38); }
+.collage-item.proximamente .texto { opacity: 0.5; }
+.collage-aviso { margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
 .collage-item .media { width: 100%; }
 .collage-item .texto { margin-top: 10px; line-height: 1.2; }
 .collage-item .meta { margin-top: 2px; }
@@ -480,6 +491,15 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .video-boton:hover, .video-boton[aria-pressed="true"] { background: var(--negro); text-decoration: underline; text-underline-offset: 3px; }
 .media > video { cursor: pointer; }
 .det-mas { padding-top: 120px; }
+/* Explora más proyectos: en ordenador las fotos se reducen para que el título,
+   las fotos con su nombre y el pie quepan en una pantalla sin cortarse */
+@media (min-width: 1025px) {
+  .det-mas { padding-top: 40px; height: calc(100vh - var(--cab)); height: calc(100svh - var(--cab)); min-height: 0 !important; }
+  .det-mas-zona { flex: 1; min-height: 0; margin-top: 32px; container-type: size; display: flex; align-items: flex-end; }
+  .det-mas-zona .det-mas-fila { width: 100%; padding-top: 0;
+    grid-template-columns: repeat(4, min(calc((100% - 3 * var(--g)) / 4), calc((100cqh - 34px) * 330 / 466))); }
+  .det-mas .pie { margin-top: 36px; }
+}
 
 /* =========================================================================
    PANTALLAS (escritorio ≥ 1025 px): cada sección ocupa una pantalla
@@ -511,6 +531,10 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 @media (min-width: 1025px) and (max-height: 819px) {
   .hero { --marco-w: clamp(110px, calc((100svh - 545px) / 1.27), 272px); padding-bottom: 22px; }
   .hero-figura { margin: 14px auto 18px; }
+  /* carrusel: menos aire arriba y abajo para que quepa entero */
+  .proyectos .etiqueta { padding-top: 34px; }
+  .proyectos .carrusel-zona { padding: 8px 0; }
+  .proyectos { padding-bottom: 26px; }
 }
 
 /* =========================================================================

@@ -44,7 +44,7 @@ const PROYECTOS = [
   },
   {
     nombre: "Enigma",
-    meta: "[En construcción]",
+    meta: "[Próximamente]",
     enlace: "",
     imagen: "enigma-portada.jpg",
   },
@@ -96,7 +96,41 @@ const dosCifras = (n) => String(n).padStart(2, "0");
    pantalla. Al terminar se le quita el recorte del todo (clase
    is-revelado), porque Safari a veces dejaba restos de puntos o rayas. */
 function iniciarRevelado() {
+  // 1. Envuelve cada palabra en una máscara: <span class="w"><span>palabra</span></span>
+  function partir(el) {
+    const recorrer = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest("svg, .w") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodos = [];
+    while (recorrer.nextNode()) if (recorrer.currentNode.nodeValue.trim()) nodos.push(recorrer.currentNode);
+    nodos.forEach((n) => {
+      const trozo = document.createDocumentFragment();
+      n.nodeValue.split(/([ \t\n\r]+)/).forEach((t) => {
+        if (!t) return;
+        if (/^[ \t\n\r]+$/.test(t)) { trozo.appendChild(document.createTextNode(t)); return; }
+        const w = document.createElement("span");
+        w.className = "w";
+        const dentro = document.createElement("span");
+        dentro.textContent = t;
+        w.appendChild(dentro);
+        trozo.appendChild(w);
+      });
+      n.parentNode.replaceChild(trozo, n);
+    });
+  }
+  // 2. Numera las líneas para que salgan una detrás de otra
+  function numerarLineas(el) {
+    const palabras = [...el.querySelectorAll(".w")];
+    let l = -1, ultimo = -Infinity;
+    palabras.forEach((w) => {
+      const top = w.getBoundingClientRect().top;
+      if (top > ultimo + 8) { l++; ultimo = top; } // nueva línea
+      w.firstChild.style.setProperty("--l", Math.min(l, 14));
+    });
+  }
+
   let pendientes = [...document.querySelectorAll("[data-revela]:not(.is-visible)")];
+  pendientes.forEach(partir);
   let programado = false;
 
   function terminar(el) {
@@ -105,13 +139,14 @@ function iniciarRevelado() {
   }
   function revisar() {
     programado = false;
-    const limite = window.innerHeight; // en cuanto asoma en pantalla
+    const limite = window.innerHeight * 0.94; // cuando ya asoma en pantalla
     pendientes = pendientes.filter((el) => {
       const r = el.getBoundingClientRect();
       if (r.top < limite && r.bottom > 0) {
-        el.classList.add("is-visible");
-        el.addEventListener("transitionend", () => terminar(el), { once: true });
-        setTimeout(() => terminar(el), 1300); // por si no llega el evento
+        numerarLineas(el);
+        requestAnimationFrame(() => el.classList.add("is-visible"));
+        const lineas = Math.max(0, ...[...el.querySelectorAll(".w > span")].map((s) => +s.style.getPropertyValue("--l") || 0));
+        setTimeout(() => terminar(el), 1350 + lineas * 85);
         return false;
       }
       return true;
@@ -126,7 +161,9 @@ function iniciarRevelado() {
   }
   window.addEventListener("scroll", pedir, { passive: true });
   window.addEventListener("resize", pedir);
-  revisar();
+  // espera a que carguen las tipografías: si no, las líneas cambian al cargar
+  const listo = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([listo, new Promise((r) => setTimeout(r, 1200))]).then(revisar);
 }
 
 /* ---------- Elementos arrastrables ----------
@@ -202,26 +239,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Ajustes ------------------------------------------------------------- */
   const SUAVIDAD = 0.085;        // 0–1: más alto = se recoloca más rápido
-  const PERSPECTIVA = 3;         // profundidad de la cámara, en anchos de rombo
+  const PERSPECTIVA = 4;         // profundidad de la cámara, en anchos de rombo
 
   /* Camino en 3D según la distancia al centro (0, 1, 2, 3, 4).
      x y z en anchos de rombo (z negativo = hacia el fondo), r = giro en grados */
-  /* Posición en el espacio 3D según la distancia al centro (0 = centro, 1 = al lado…).
-     Cuanto más lejos del centro, más al fondo (z) y más girada: así la tarjeta de
-     al lado entra al centro sin cruzarse nunca con otra. x y z en anchos de rombo,
-     r = giro en grados, o = opacidad. Al dar la vuelta (distancia 2,5) es invisible. */
-  const CAMINO = [
-    { x: 0, z: 0, r: 0, o: 1 },
-    { x: 1.18, z: -1.15, r: 30, o: 1 },
-    { x: 2.1, z: -2.4, r: 52, o: 0.8 },
-    { x: 2.55, z: -3.1, r: 64, o: 0 },
-  ];
+  /* Anillo en 3D: las tarjetas están repartidas en un círculo que gira.
+     La del centro queda delante; las de al lado se van hacia los extremos,
+     giradas hacia dentro, y las de atrás asoman detrás de la central.
+     RADIO en anchos de foto; GIRO = cuánto se giran las de los lados (grados). */
+  const RADIO = 2.25;
+  const GIRO = 50;
 
   /* Crear tarjetas ------------------------------------------------------ */
   const tarjetas = ANILLO.map((p, i) => {
     const t = document.createElement("a");
     t.className = "carrusel-tarjeta";
     if (p.enlace) t.href = p.enlace;
+    else t.classList.add("sin-enlace");
     t.draggable = false;
     t.setAttribute("aria-label", p.nombre);
     const fuentes = [p.imagen || ""];
@@ -241,9 +275,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let W = 300;
   function medir() {
     const vw = window.innerWidth, vh = window.innerHeight;
-    W = vw <= 760 ? Math.min(vw * 0.5, 240) : Math.min(300, vw * 0.21, vh * 0.3);
+    W = vw <= 760 ? Math.min(vw * 0.36, 170) : Math.min(260, vw * 0.17, vh * 0.25);
     cont.style.setProperty("--c-ancho", W + "px");
-    cont.style.height = Math.round(W * (217 / 171) * 1.08 + 20) + "px";
+    cont.style.height = Math.round(W * 1.43 * 1.15 + 20) + "px";
     cont.style.perspective = W * PERSPECTIVA + "px";
   }
 
@@ -256,30 +290,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const mod = (n, m) => ((n % m) + m) % m;
 
-  function interpolar(a) {
-    // entre 2 y 2,5 se desvanece (2,5 es justo donde da la vuelta)
-    const t = a <= 2 ? a : 2 + Math.min(1, (a - 2) / 0.5);
-    const i = Math.min(Math.floor(t), CAMINO.length - 2);
-    const f = t - i;
-    const s = f * f * (3 - 2 * f); // curva suave entre puntos del camino
-    const A = CAMINO[i], B = CAMINO[i + 1];
-    const mezcla = (k) => A[k] + (B[k] - A[k]) * s;
-    return { x: mezcla("x"), z: mezcla("z"), r: mezcla("r"), o: mezcla("o") };
-  }
-
   function colocar() {
     tarjetas.forEach((t, i) => {
       let d = mod(i - pos, N);
       if (d > N / 2) d -= N;
-      const a = Math.abs(d);
-      const lado = Math.sign(d) || 1;
-      const v = interpolar(a);
-      t.style.transform =
-        `translate(-50%, -50%) translate3d(${v.x * W * lado}px, 0, ${v.z * W}px) rotateY(${v.r * lado}deg)`;
-      t.style.opacity = v.o;
-      t.style.zIndex = Math.round(1000 + v.z * 100 - a);
-      t.style.visibility = v.o < 0.02 ? "hidden" : "";
-      t.classList.toggle("is-centro", a < 0.5);
+      const ang = (d / N) * Math.PI * 2;            // ángulo en el anillo
+      const x = Math.sin(ang) * RADIO * W;
+      const z = (Math.cos(ang) - 1) * RADIO * W;    // 0 delante, negativo al fondo
+      const giro = -Math.sin(ang) * GIRO;           // las de los lados miran hacia dentro
+      t.style.transform = `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px) rotateY(${giro}deg)`;
+      t.style.zIndex = Math.round(1000 + z);
+      t.classList.toggle("is-centro", Math.abs(d) < 0.5);
     });
 
     const nuevo = mod(Math.round(pos), N);
