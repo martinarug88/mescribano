@@ -709,7 +709,8 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .carrusel-desc { max-width: 342px; margin-top: 16px; }
   .carrusel-col .btn { margin-top: 22px; }
 
-  .trama-seccion { --celda: 28.4vw; padding-top: calc(var(--celda) * 3.81 + 40px); }
+  /* el título «¿Construimos algo juntos?» siempre bien separado de los rombos */
+  .trama-seccion { --celda: 28.4vw; padding-top: calc(var(--celda) * 3.81 + 96px); }
   .trama { grid-template-columns: repeat(3, var(--celda)); top: -6px; }
   .trama .rombo:nth-child(n+10) { display: none; }
   .cierre { margin-top: auto; }
@@ -722,12 +723,12 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .explora-cuerpo { margin-top: 28px; }
 
   /* --- SOBRE MÍ --- */
-  .version-textos .parrafos:first-child p:first-child { font-size: 18px; line-height: 1.1; text-transform: uppercase; margin-bottom: 16px; }
   .version { padding-top: 13px; padding-bottom: 62px; }
-  .trituradora { height: 396px; margin-top: 0; --maquina-top: 278px; --retrato-alto: 290px; }
+  /* retrato más pequeño y separado del título para que no lo toque */
+  .trituradora { height: 372px; margin-top: 32px; --maquina-top: 244px; --retrato-alto: 232px; }
   .maquina { width: 268px; }
   .trituradora-pista { top: calc(var(--maquina-top) + 34px); font-size: 14px; }
-  .version-textos { margin-top: 26px; row-gap: 14px; }
+  .version-textos { margin-top: 40px; row-gap: 14px; }
   .version-textos .parrafos p + p { margin-top: 14px; }
 
   .experiencia { padding-top: 28px; padding-bottom: 60px; }
@@ -737,6 +738,7 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
 
   .habilidades { padding-top: 36px; }
   .habilidades .grupos { margin-top: 0; }
+  .habilidades .pie { margin-top: 88px; }
 
   /* --- CONTACTO --- */
   .contacto-intro { padding-top: 37px; padding-bottom: 31px; }
@@ -749,7 +751,7 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .escalera-inv > :nth-child(4n + 1) { display: none; }
   /* la última fila de rombos sobresale de su caja: se le deja sitio para que
      nunca pise el texto de debajo */
-  .escalera-inv { margin-bottom: calc(var(--celda) * 0.12 + 32px); }
+  .escalera-inv { margin-bottom: calc(var(--celda) * 0.12 + 56px); }
   .contacto-textos { margin-top: 40px; }
   .contacto-col3 .texto + .texto { margin-top: 0; }
   .contacto-col4 { margin-top: 16px; }
