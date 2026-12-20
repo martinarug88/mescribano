@@ -154,7 +154,11 @@ ul { list-style: none; padding: 0; }
 
 /* ---------- Imágenes y huecos provisionales ---------- */
 .media { position: relative; overflow: hidden; background: var(--gris-ph); }
-.media > img, .media > .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media > img, .media > video, .media > .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* las imágenes con fondo transparente (PNG) no llevan fondo gris */
+.media:has(> img[src$=".png"]) { background: transparent; }
+/* varios párrafos seguidos dentro de un mismo bloque de texto */
+.parrafos p + p { margin-top: 1.3em; }
 .ph { background: var(--ph, var(--gris-ph)); }
 .ph span { position: absolute; left: 10px; bottom: 9px; font-size: 12px; color: rgba(0, 0, 0, 0.45); }
 
@@ -233,6 +237,9 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
   .carrusel-tarjeta.is-centro:hover .marco { opacity: 1; }
 }
 .carrusel-tarjeta.is-centro { cursor: pointer; }
+/* proyectos sin página todavía: ni cursor de enlace ni marco */
+.carrusel-tarjeta.is-centro:not([href]) { cursor: inherit; }
+.carrusel-tarjeta:not([href]) .marco { display: none; }
 .carrusel-info { align-items: end; }
 .carrusel-titulo { grid-column: 1 / span 2; }
 .carrusel-meta { margin-bottom: 8px; min-height: 1.2em; }
@@ -253,7 +260,6 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 /* Cierre: llamada a contacto */
 .cierre { align-items: end; position: relative; z-index: 1; }
 .cierre-titulo { grid-column: 1 / span 3; padding-top: 0; }
-.cierre-titulo:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.08em; }
 .cierre-col { grid-column: 4; padding-bottom: 8px; }
 .cierre-col .btn { margin-top: 24px; }
 .trama-seccion .pie { margin-top: 70px; }
@@ -294,6 +300,8 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .campo input::placeholder, .campo textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
 .campo input:focus, .campo textarea:focus { border-color: var(--blanco); box-shadow: inset 0 0 0 1px var(--blanco); }
 .btn--form { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-size: var(--t-texto); cursor: pointer; margin-top: 14px; }
+.campo-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn--form:disabled { opacity: 0.5; cursor: wait; }
 .formulario-aviso { margin-top: 12px; min-height: 1.2em; opacity: 0.75; }
 .escribeme .pie { margin-top: 80px; }
 
@@ -301,8 +309,8 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
    SOBRE MÍ
    ========================================================================= */
 .version { padding-bottom: 60px; }
-.version-textos p:nth-child(1) { grid-column: 1; }
-.version-textos p:nth-child(2) { grid-column: 2; }
+.version-textos > :nth-child(1) { grid-column: 1; }
+.version-textos > :nth-child(2) { grid-column: 2; }
 .version-textos { position: relative; z-index: 1; }
 
 /* Trituradora */
@@ -395,6 +403,7 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .collage-col:nth-child(3) { grid-column: 4; }
 .collage-col { display: flex; flex-direction: column; gap: 22px; }
 .collage-item { display: block; transition: opacity 0.35s; }
+.collage-item.sin-enlace { cursor: default; }  /* proyectos que aún no tienen página */
 .collage-item .media { width: 100%; }
 .collage-item .texto { margin-top: 10px; line-height: 1.2; }
 .collage-item .meta { margin-top: 2px; }
@@ -426,6 +435,30 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
 .det-mas-fila .texto { margin-top: 10px; line-height: 1.2; }
 .det-mas-fila .meta { margin-top: 2px; }
 .det-mas .pie { margin-top: 70px; }
+
+/* Cuerpo del proyecto: bloques de texto y «lienzos» de fotos.
+   Cada lienzo reproduce la composición del wireframe: las fotos se colocan
+   en % del ancho, así la composición se mantiene a cualquier tamaño. */
+.det-cuerpo { padding-bottom: 40px; }
+.det-bloque, .lienzo { margin-top: min(calc(var(--hueco) * 1px), calc(var(--hueco) / 14.4 * 1vw)); }
+.det-bloque { align-items: start; }
+.det-bloque .subtitulo { grid-column: 1; }
+.det-c3 { grid-column: 3; }
+.det-c4 { grid-column: 4; }
+.lienzo { position: relative; width: 100%; }
+.lienzo-pieza { position: absolute; }
+.det-principal video { background: #000; }
+/* Botón de sonido de los vídeos */
+.sonido {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.65); color: var(--blanco);
+  border: 0; border-radius: 0;
+  font-family: var(--f-texto); font-size: var(--t-meta); line-height: 1;
+  cursor: pointer;
+}
+.sonido:hover, .sonido[aria-pressed="true"] { background: var(--negro); text-decoration: underline; text-underline-offset: 3px; }
+.det-mas { padding-top: 120px; }
 
 /* =========================================================================
    PANTALLAS (escritorio ≥ 1025 px): cada sección ocupa una pantalla
@@ -475,7 +508,10 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
   .det-concepto { padding-top: 60px; }
   .det-carteles { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 40px; }
   .collage-col { gap: 22px; }
-  .explora-cuerpo { margin-top: 50px; }
+  .explora-cuerpo { margin-top: 50px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .det-bloque { row-gap: 16px; }
+  .det-bloque .subtitulo { grid-column: 1 / -1 !important; }
+  .det-mas { padding-top: 60px; }
 }
 
 /* =========================================================================
@@ -489,6 +525,13 @@ html.js [data-revela].is-revelado { clip-path: none; transform: none; transition
   .menu-dcha { gap: 18px; }
   .rejilla { grid-template-columns: minmax(0, 1fr); }
   .collage-col:empty { display: none; }
+  /* Explora en móvil: una sola columna, intercalando las tres columnas */
+  .explora-cuerpo { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+  .collage-col { display: contents; }
+  /* Lienzos en móvil: las fotos una debajo de otra, a todo el ancho */
+  .lienzo { aspect-ratio: auto !important; display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  .lienzo-pieza { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; aspect-ratio: var(--ar); }
+  .det-bloque { margin-top: 50px; }
   .hero-figura { --marco-w: 230px; }
   .carrusel-titulo .titulo { font-size: 46px; }
   .trama-seccion { --celda: 23vw; }

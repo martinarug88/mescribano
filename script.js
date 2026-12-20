@@ -1,58 +1,53 @@
 /* =========================================================================
    SCRIPT.JS — Portfolio Martina Escribano
    Todo el JavaScript de la web, por partes:
-   1. Datos de proyectos  2. Funciones comunes  3. Carrusel (Home)
-   4. Trituradora (Sobre mí)  5. Explora, contacto y detalle de proyecto
+   1. Proyectos del carrusel  2. Funciones comunes  3. Carrusel (Home)
+   4. Trituradora (Sobre mí)  5. Formulario de contacto
    Cada parte solo se activa en la página donde está su sección.
    ========================================================================= */
 
 /* #########################################################################
-   1. DATOS DE PROYECTOS
-   Todo lo que cambia entre proyectos está aquí: nombres, categorías, año,
-   textos e imágenes. El carrusel, Explora y el detalle leen de esta lista.
-
-   Imágenes: escribe el nombre del archivo entre comillas, por ejemplo
-   "bucle-01.jpg" (súbelo a la misma carpeta). Si lo dejas vacío ("") se ve
-   un hueco gris provisional.
-
-   destacado        → true = sale en el carrusel de la Home
-   portada          → imagen del carrusel y de Explora
-   formatoPortada   → proporción de la portada en Explora (ancho/alto)
-   imagenes[0]      → imagen principal del detalle (horizontal)
-   imagenes[1..3]   → los tres carteles (también pasan en el carrusel)
-   concepto[0..1]   → los dos textos de «Concepto»
+   1. CARRUSEL DE LA HOME: QUÉ PROYECTOS SALEN
+   Cada proyecto del carrusel tiene:
+   nombre    → el título grande que aparece debajo
+   meta      → la línea pequeña de encima del título
+   enlace    → su página (déjalo "" si todavía no la tiene: no se podrá pulsar)
+   imagenes  → las fotos que van pasando en el rombo central (la primera es la portada)
+   Para quitar o añadir uno, borra o copia su bloque { ... }.
+   (Explora y las páginas de cada proyecto se cambian en su propio .html)
    ######################################################################### */
 
-const CATEGORIAS = ["Branding", "Editorial", "UX UI", "Motion graphics", "Packaging"];
-
-const LOREM_CORTO = "Lorem ipsum dolor sit amet consectetur.\nLibero odio dictumst nulla proin odio.";
-const LOREM = "Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate.";
-
-function proyecto(slug, nombre, categoria, formatoPortada, destacado, anio = "2025") {
-  return {
-    slug, nombre, categoria, anio, destacado,
-    descripcion: LOREM_CORTO,
-    brief: LOREM,
-    concepto: [LOREM + " " + LOREM, LOREM],
-    portada: "",
-    formatoPortada,
-    imagenes: ["", "", "", ""],
-  };
-}
-
-// Nombres, categorías y años provisionales: cámbialos por los tuyos.
-// Para elegir qué sale en el carrusel, pon true o false en la columna "destacado".
-//        slug                    nombre                  categoría         proporción  destacado
 const PROYECTOS = [
-  proyecto("bucle",                "Bucle",                "Branding",        "330/420", true),
-  proyecto("trama",                "Trama",                "UX UI",           "330/240", true),
-  proyecto("el-arbolito-valiente", "El arbolito valiente", "Editorial",       "330/330", true),
-  proyecto("roots",                "Roots",                "Packaging",       "330/250", false),
-  proyecto("dale-cuerda",          "Dale cuerda",          "Branding",        "330/500", true),
-  proyecto("sorolla",              "Sorolla",              "UX UI",           "330/400", true),
-  proyecto("que-no-te-consuma",    "Que no te consuma",    "Por definir",     "330/420", false),
-  proyecto("enigma",               "Enigma",               "Por definir",     "330/420", false),
-  proyecto("proyecto-08",          "Proyecto 08",          "Motion graphics", "330/300", false),
+  {
+    nombre: "Bucle",
+    meta: "[Branding, Motion Graphics] — [2025]",
+    enlace: "bucle.html",
+    imagenes: ["bucle-portada.jpg", "bucle-01.jpg", "bucle-02.jpg", "bucle-08.jpg"],
+  },
+  {
+    nombre: "Ilustraciones Armando",
+    meta: "[Ilustración, Branding] — [2025 - 2026]",
+    enlace: "ilustraciones-armando.html",
+    imagenes: ["armando-portada.jpg", "armando-01.jpg", "armando-06.jpg", "armando-03.jpg"],
+  },
+  {
+    nombre: "Que no te consuma",
+    meta: "[Campaña social] — [2025]",
+    enlace: "que-no-te-consuma.html",
+    imagenes: ["que-no-te-consuma-portada.jpg", "que-no-te-consuma-02.jpg", "que-no-te-consuma-01.jpg", "que-no-te-consuma-03.jpg"],
+  },
+  {
+    nombre: "OHNO Diary",
+    meta: "[Editorial] — [2025]",
+    enlace: "ohno-diary.html",
+    imagenes: ["ohno-diary-portada.jpg", "ohno-diary-02.jpg", "ohno-diary-04.jpg"],
+  },
+  {
+    nombre: "Enigma",
+    meta: "[En construcción]",
+    enlace: "",
+    imagenes: ["enigma-portada.jpg"],
+  },
 ];
 
 
@@ -183,13 +178,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const metaEl = document.querySelector(".carrusel-meta");
   const nombreEl = document.querySelector(".carrusel-nombre");
   const descEl = document.querySelector(".carrusel-desc");
-  const textos = [metaEl, nombreEl, descEl];
+  const textos = [metaEl, nombreEl]; // el texto de la derecha es fijo (está en index.html)
   // Proyectos destacados. Si son pocos se repiten en el anillo para que
   // nunca se vea saltar una tarjeta de un extremo a otro.
-  const DESTACADOS = PROYECTOS.filter((p) => p.destacado);
-  const LISTA = DESTACADOS.length ? DESTACADOS : PROYECTOS;
   const ANILLO = [];
-  while (ANILLO.length < 8) ANILLO.push(...LISTA);
+  while (ANILLO.length < 8) ANILLO.push(...PROYECTOS);
   const N = ANILLO.length;
 
   /* Ajustes ------------------------------------------------------------- */
@@ -212,11 +205,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const tarjetas = ANILLO.map((p, i) => {
     const t = document.createElement("a");
     t.className = "carrusel-tarjeta";
-    t.href = `proyecto.html?p=${encodeURIComponent(p.slug)}`;
+    if (p.enlace) t.href = p.enlace;
     t.draggable = false;
     t.setAttribute("aria-label", p.nombre);
-    // Imágenes que van pasando en el rombo central: portada + 3 del proyecto
-    const fuentes = [p.portada, p.imagenes[1], p.imagenes[2], p.imagenes[3]];
+    // Imágenes que van pasando en el rombo central
+    const fuentes = p.imagenes.length ? p.imagenes : [""];
     t.innerHTML =
       '<div class="carrusel-img">' +
       fuentes
@@ -286,9 +279,8 @@ document.addEventListener("DOMContentLoaded", () => {
     textos.forEach((el) => (el.style.opacity = 0));
     clearTimeout(actualizarTextos._t);
     actualizarTextos._t = setTimeout(() => {
-      metaEl.textContent = `${String(PROYECTOS.indexOf(p) + 1).padStart(2, "0")} — [${p.categoria}] — [${p.anio}]`;
+      metaEl.textContent = p.meta;
       nombreEl.textContent = p.nombre;
-      descEl.textContent = p.descripcion;
       textos.forEach((el) => (el.style.opacity = 1));
     }, 160);
   }
@@ -801,81 +793,80 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* #########################################################################
-   5. PÁGINAS QUE SE RELLENAN CON LOS DATOS DE LA PARTE 1
-   - Explora (proyectos.html): collage en 3 columnas + filtro por categorías
-   - Detalle (proyecto.html?p=slug)
+   5. FORMULARIO DE CONTACTO
+   Envía el mensaje a tu correo con FormSubmit sin salir de la página.
+   La primera vez, FormSubmit te manda un correo para activar el formulario:
+   hasta que pulses el botón de ese correo no llegan los mensajes.
    ######################################################################### */
 (function () {
-  const pagina = document.body.dataset.pagina;
+  if (document.body.dataset.pagina !== "contacto") return;
+  const form = document.querySelector(".formulario");
+  const aviso = document.querySelector(".formulario-aviso");
+  const boton = form.querySelector("button[type=submit]");
+  const etiqueta = boton.querySelector(".btn-label");
 
-  /* ---------------- EXPLORA ---------------- */
-  if (pagina === "proyectos") {
-    const columnas = [...document.querySelectorAll(".collage-col")];
-    const piezas = PROYECTOS.map((p, i) => {
-      const a = document.createElement("a");
-      a.className = "collage-item";
-      a.href = `proyecto.html?p=${encodeURIComponent(p.slug)}`;
-      a.setAttribute("aria-label", p.nombre);
-      a.innerHTML =
-        `<div class="media" style="aspect-ratio:${p.formatoPortada || "330/420"}">${mediaHTML(p.portada, p.nombre, i)}</div>` +
-        `<p class="texto"><span class="btn-label">${p.nombre}</span></p>`;
-      return a;
-    });
-    // Reparte en orden por las 3 columnas (en móvil, todo en una)
-    function pintar() {
-      const movil = window.matchMedia("(max-width: 760px)").matches;
-      columnas.forEach((c) => (c.innerHTML = ""));
-      piezas.forEach((el, k) => columnas[movil ? 0 : k % 3].appendChild(el));
-    }
-    pintar();
-    let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(pintar, 200); });
+  // Si vuelve de FormSubmit sin JavaScript (contacto.html?enviado=1)
+  if (new URLSearchParams(location.search).has("enviado")) {
+    aviso.textContent = "¡Gracias! Tu mensaje se ha enviado. Te responderé lo antes posible.";
   }
 
-  /* ---------------- CONTACTO ----------------
-     Mientras el formulario tenga data-sin-envio no manda nada: solo avisa.
-     Cuando tengas Formspree, pon su dirección en action="" del <form>
-     (contacto.html) y borra data-sin-envio. */
-  if (pagina === "contacto") {
-    const form = document.querySelector(".formulario");
-    const aviso = document.querySelector(".formulario-aviso");
-    if (form && form.hasAttribute("data-sin-envio")) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        aviso.textContent = "Formulario en construcción: de momento escríbeme a mescribano.creations@gmail.com";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.querySelector("[name=_honey]").value) return; // robot
+    const datos = Object.fromEntries(new FormData(form));
+    delete datos._next;
+    boton.disabled = true;
+    etiqueta.textContent = "Enviando…";
+    aviso.textContent = "";
+    try {
+      const r = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(datos),
       });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && String(res.success) === "true") {
+        form.reset();
+        aviso.textContent = "¡Gracias! Tu mensaje se ha enviado. Te responderé lo antes posible.";
+      } else {
+        throw new Error(res.message || "error");
+      }
+    } catch (err) {
+      aviso.textContent = "No se ha podido enviar. Escríbeme directamente a mescribano.creations@gmail.com";
+    } finally {
+      boton.disabled = false;
+      etiqueta.textContent = "Enviar mensaje";
     }
-  }
+  });
+})();
 
-  /* ---------------- DETALLE ---------------- */
-  if (pagina === "detalle") {
-    const slug = new URLSearchParams(location.search).get("p");
-    const idx = Math.max(0, PROYECTOS.findIndex((p) => p.slug === slug));
-    const p = PROYECTOS[idx];
 
-    document.title = `${p.nombre} — Martina Escribano`;
-    document.querySelector(".det-titulo").textContent = p.nombre;
-    document.querySelector(".det-meta").textContent = `${dosCifras(idx + 1)} — [${p.categoria}] — [${p.anio}]`;
-    document.querySelector(".det-brief").textContent = p.brief;
-    document.querySelectorAll("[data-c]").forEach((el) => (el.textContent = p.concepto[+el.dataset.c] || ""));
-    document.querySelectorAll(".det-img").forEach((el) => {
-      const i = +el.dataset.i;
-      el.innerHTML = mediaHTML(p.imagenes[i], el.dataset.etiqueta || `${p.nombre} · ${i + 1}`, idx + i);
+/* #########################################################################
+   6. SONIDO DE LOS VÍDEOS
+   Los navegadores no dejan que un vídeo suene solo al cargar la página,
+   así que empiezan en silencio y el botón [Activar sonido] lo enciende.
+   Si se activa el sonido de un vídeo, los demás se silencian.
+   ######################################################################### */
+(function () {
+  const botones = [...document.querySelectorAll(".sonido")];
+  const pintar = (b, v) => {
+    b.textContent = v.muted ? "[Activar sonido]" : "[Silenciar]";
+    b.setAttribute("aria-pressed", String(!v.muted));
+  };
+  botones.forEach((b) => {
+    const v = b.parentElement.querySelector("video");
+    b.addEventListener("click", () => {
+      const activar = v.muted;
+      botones.forEach((o) => {
+        const ov = o.parentElement.querySelector("video");
+        ov.muted = true;
+        pintar(o, ov);
+      });
+      v.muted = !activar;
+      if (activar) { v.currentTime = 0; v.play(); }
+      pintar(b, v);
     });
-
-    // Más proyectos: los 4 siguientes de la lista
-    const fila = document.querySelector(".det-mas-fila");
-    for (let k = 1; k <= Math.min(4, PROYECTOS.length - 1); k++) {
-      const n = (idx + k) % PROYECTOS.length;
-      const q = PROYECTOS[n];
-      const a = document.createElement("a");
-      a.href = `proyecto.html?p=${encodeURIComponent(q.slug)}`;
-      a.innerHTML =
-        `<div class="media">${mediaHTML(q.portada, q.nombre, n)}</div>` +
-        `<p class="texto"><span class="btn-label">${q.nombre}</span></p>`;
-      fila.appendChild(a);
-    }
-  }
+  });
 })();
 
 

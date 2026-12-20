@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Martina Escribano — Portfolio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
   <!-- IvyPresto Display (Adobe Fonts) -->
   <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-pagina="home">
   <!-- Menú fijo -->
@@ -23,22 +25,21 @@
   <main>
     <!-- 1. HERO -->
     <section class="seccion hero pantalla pantalla--primera">
-      <h1 class="titulo" data-revela>Diseño gráfico<br>en construcción</h1>
+      <h1 class="titulo" data-revela>Diseño<br>mi versión</h1>
       <div class="rejilla abajo hero-abajo">
         <p class="meta hero-meta" data-revela>[Diseñadora gráfica]<br>[Portfolio 2026]</p>
         <div class="hero-col">
           <div class="hero-figura">
-            <!-- Cambia el hueco gris por tu foto: <img src="foto.jpg" alt="Martina Escribano"> -->
-            <div class="hero-foto media"><div class="ph" style="--ph:#d9d9d9"><span>Foto</span></div></div>
+            <div class="hero-foto media"><img src="inicio-foto.jpg" alt="Dibujo de un rostro de perfil" draggable="false"></div>
             <div class="marco"><svg viewBox="0 0 334 424" aria-hidden="true"><path d="M155.141 18.6792L15.566 193.538V211.698L0 193.538L155.141 0L166.038 27.5L155.141 18.6792Z"/><path d="M178.366 404.449L317.941 229.59V211.43L333.507 229.59L178.366 423.128L167.469 395.628L178.366 404.449Z"/><path d="M155.141 404.449L15.566 229.59L15.566 211.43L0 229.59L155.141 423.128L166.038 395.628L155.141 404.449Z"/><path d="M178.366 18.6792L317.941 193.538L317.941 211.698L333.507 193.538L178.366 0L167.469 27.5L178.366 18.6792Z"/></svg></div>
           </div>
-          <p class="texto" data-revela>Lorem ipsum dolor sit amet consectetur. Libero odio dictumst nulla proin odio. Mollis cras lectus vestibulum cras. Quam nisi tellus a egestas vulputate.</p>
+          <p class="texto" data-revela>La vida es un viaje de decisiones y autodescubrimiento, y afronto cada paso con dedicación y propósito. Soy Martina, diseñadora gráfica e ilustradora, descubre mi proceso.</p>
           <a class="btn" href="about.html"><svg class="rombo rombo-icono" viewBox="0 0 171 217" aria-hidden="true"><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg><span class="btn-label">Sobre mí</span></a>
         </div>
       </div>
     </section>
 
-    <!-- 2. PROYECTOS DESTACADOS (carrusel 3D) -->
+    <!-- 2. PROYECTOS DESTACADOS (carrusel 3D). Los proyectos se eligen en script.js, parte 1 -->
     <section class="seccion seccion--negra proyectos pantalla">
       <p class="meta etiqueta" data-revela>Proyectos destacados</p>
       <div class="carrusel-zona">
@@ -50,7 +51,7 @@
           <p class="titulo carrusel-nombre" aria-live="polite"></p>
         </div>
         <div class="carrusel-col">
-          <p class="texto carrusel-desc"></p>
+          <p class="texto carrusel-desc">Una selección de piezas en construcción. Detrás de cada una hay un proceso, errores y muchas versiones.</p>
           <a class="btn" href="proyectos.html"><svg class="rombo rombo-icono" viewBox="0 0 171 217" aria-hidden="true"><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg><span class="btn-label">Explora todos</span></a>
         </div>
       </div>
@@ -73,22 +74,22 @@
         <svg class="rombo" viewBox="0 0 171 217" aria-hidden="true" data-arrastrable><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg>
       </div>
       <div class="rejilla abajo cierre">
-        <a class="titulo cierre-titulo" href="contacto.html" data-revela>¿Construimos<br>algo juntos?</a>
+        <h2 class="titulo cierre-titulo" data-revela>¿Construimos<br>algo juntos?</h2>
         <div class="cierre-col">
-          <p class="texto" data-revela>Si algo de mi trabajo ha conectado contigo, escríbeme.</p>
+          <p class="texto" data-revela>Si mi trabajo ha conectado contigo, no dudes en compartirlo conmigo.</p>
           <a class="btn" href="contacto.html"><svg class="rombo rombo-icono" viewBox="0 0 171 217" aria-hidden="true"><path d="M0 119.114V98.4755L78.4241 0L84.9103 4.71739L91.9862 0L171 98.4755V119.114L91.9862 217L84.9103 211.693L78.4241 217L0 119.114Z"/></svg><span class="btn-label">Contáctame</span></a>
         </div>
       </div>
-      <!-- Pie: cambia el "#" de LinkedIn por tu enlace -->
+      <!-- Pie: cuando tengas LinkedIn, cambia el <span> por <a class="subraya" href="TU-ENLACE" target="_blank" rel="noopener">[LinkedIn]</a> -->
       <footer class="pie rejilla">
         <a class="subraya" href="https://www.instagram.com/_martina.escribano_/" target="_blank" rel="noopener">[Instagram]</a>
-        <a class="subraya" href="#">[LinkedIn]</a>
+        <span>[LinkedIn]</span>
         <a class="subraya" href="mailto:mescribano.creations@gmail.com">[Email]</a>
         <span>Martina Escribano ©2026</span>
       </footer>
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

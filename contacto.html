@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto — Martina Escribano</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
   <!-- IvyPresto Display (Adobe Fonts) -->
   <link rel="stylesheet" href="https://use.typekit.net/opf2leh.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-pagina="contacto">
   <!-- Menú fijo -->
@@ -48,12 +50,17 @@
       </div>
     </section>
 
-    <!-- 2. ESCRÍBEME (formulario) + PIE -->
-    <section class="seccion seccion--negra escribeme pantalla">
+    <!-- 2. ESCRÍBEME (formulario) + PIE
+         Los mensajes llegan a mescribano.creations@gmail.com a través de FormSubmit (gratis, sin cuenta).
+         La primera vez que alguien lo use, FormSubmit te enviará un correo para ACTIVARLO: pulsa el botón de ese correo. -->
+    <section class="seccion seccion--negra escribeme pantalla" id="escribeme">
       <h2 class="titulo" data-revela>Escríbeme</h2>
-      <!-- El formulario todavía no envía: cuando tengas Formspree, pon su dirección en action="" y quita data-sin-envio -->
-      <form class="rejilla abajo formulario" action="#" method="post" data-sin-envio>
+      <form class="rejilla abajo formulario" action="https://formsubmit.co/mescribano.creations@gmail.com" method="post">
         <div class="formulario-campos">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://martinarug88.github.io/mescribano/contacto.html?enviado=1#escribeme">
+          <input type="text" name="_honey" class="campo-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="campo"><span class="meta">Nombre*</span><input type="text" name="nombre" placeholder="Tu nombre" required></label>
           <label class="campo"><span class="meta">Email*</span><input type="email" name="email" placeholder="tu@correo.com" required></label>
           <label class="campo"><span class="meta">Mensaje *</span><textarea name="mensaje" rows="5" placeholder="Cuéntame tu idea…" required></textarea></label>
@@ -61,16 +68,16 @@
           <p class="meta formulario-aviso" aria-live="polite"></p>
         </div>
       </form>
-      <!-- Pie: cambia el "#" de LinkedIn por tu enlace -->
+      <!-- Pie: cuando tengas LinkedIn, cambia el <span> por <a class="subraya" href="TU-ENLACE" target="_blank" rel="noopener">[LinkedIn]</a> -->
       <footer class="pie rejilla">
         <a class="subraya" href="https://www.instagram.com/_martina.escribano_/" target="_blank" rel="noopener">[Instagram]</a>
-        <a class="subraya" href="#">[LinkedIn]</a>
+        <span>[LinkedIn]</span>
         <a class="subraya" href="mailto:mescribano.creations@gmail.com">[Email]</a>
         <span>Martina Escribano ©2026</span>
       </footer>
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
