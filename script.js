@@ -12,7 +12,7 @@
    nombre    → el título grande que aparece debajo
    meta      → la línea pequeña de encima del título
    enlace    → su página (déjalo "" si todavía no la tiene: no se podrá pulsar)
-   imagenes  → las fotos que van pasando en el rombo central (la primera es la portada)
+   imagen    → la foto del rombo (en blanco y negro; se colorea al pasar el ratón)
    Para quitar o añadir uno, borra o copia su bloque { ... }.
    (Explora y las páginas de cada proyecto se cambian en su propio .html)
    ######################################################################### */
@@ -22,31 +22,31 @@ const PROYECTOS = [
     nombre: "Bucle",
     meta: "[Branding, Motion Graphics] — [2025]",
     enlace: "bucle.html",
-    imagenes: ["bucle-portada.jpg", "bucle-01.jpg", "bucle-02.jpg", "bucle-08.jpg"],
+    imagen: "bucle-portada.jpg",
   },
   {
     nombre: "Ilustraciones Armando",
     meta: "[Ilustración, Branding] — [2025 - 2026]",
     enlace: "ilustraciones-armando.html",
-    imagenes: ["armando-portada.jpg", "armando-01.jpg", "armando-06.jpg", "armando-03.jpg"],
+    imagen: "armando-portada.jpg",
   },
   {
     nombre: "Que no te consuma",
     meta: "[Campaña social] — [2025]",
     enlace: "que-no-te-consuma.html",
-    imagenes: ["que-no-te-consuma-portada.jpg", "que-no-te-consuma-02.jpg", "que-no-te-consuma-01.jpg", "que-no-te-consuma-03.jpg"],
+    imagen: "que-no-te-consuma-portada.jpg",
   },
   {
     nombre: "OHNO Diary",
     meta: "[Editorial] — [2025]",
     enlace: "ohno-diary.html",
-    imagenes: ["ohno-diary-portada.jpg", "ohno-diary-02.jpg", "ohno-diary-04.jpg"],
+    imagen: "ohno-diary-portada.jpg",
   },
   {
     nombre: "Enigma",
     meta: "[En construcción]",
     enlace: "",
-    imagenes: ["enigma-portada.jpg"],
+    imagen: "enigma-portada.jpg",
   },
 ];
 
@@ -75,6 +75,21 @@ function mediaHTML(ruta, etiqueta, n = 0) {
 }
 
 const dosCifras = (n) => String(n).padStart(2, "0");
+
+/* ---------- Sin viudas ----------
+   Une las dos últimas palabras de cada párrafo con un espacio que no se
+   rompe, para que la última palabra nunca quede sola en una línea. */
+(function evitarViudas() {
+  document.querySelectorAll("p.texto, .parrafos p, .puesto .texto").forEach((p) => {
+    const recorrer = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    let ultimo = null;
+    while (recorrer.nextNode()) if (recorrer.currentNode.nodeValue.trim()) ultimo = recorrer.currentNode;
+    if (!ultimo) return;
+    const t = ultimo.nodeValue.replace(/\s+$/, "");
+    const i = t.lastIndexOf(" ");
+    if (i > 0 && t.length - i < 25) ultimo.nodeValue = t.slice(0, i) + "\u00A0" + t.slice(i + 1);
+  });
+})();
 
 /* ---------- Aparición de textos ----------
    Cada texto con data-revela aparece de arriba abajo cuando entra en
@@ -186,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const N = ANILLO.length;
 
   /* Ajustes ------------------------------------------------------------- */
-  const CAMBIO_IMAGEN_MS = 1800; // cada cuánto cambia la imagen del rombo central
   const SUAVIDAD = 0.085;        // 0–1: más alto = se recoloca más rápido
   const INERCIA = 260;           // cuánto sigue girando al soltar
   const PERSPECTIVA = 3;         // profundidad de la cámara, en anchos de rombo
@@ -208,8 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (p.enlace) t.href = p.enlace;
     t.draggable = false;
     t.setAttribute("aria-label", p.nombre);
-    // Imágenes que van pasando en el rombo central
-    const fuentes = p.imagenes.length ? p.imagenes : [""];
+    const fuentes = [p.imagen || ""];
     t.innerHTML =
       '<div class="carrusel-img">' +
       fuentes
@@ -361,16 +374,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowLeft") { destino = Math.round(destino) - 1; e.preventDefault(); }
     if (e.key === "Enter") tarjetas[activo].click();
   });
-
-  /* Las imágenes van pasando en el rombo central */
-  setInterval(() => {
-    if (arrastrando || Math.abs(destino - pos) > 0.05) return;
-    const t = tarjetas[activo];
-    const capas = t.querySelectorAll(".capa");
-    capas[t._capa].classList.remove("is-activa");
-    t._capa = (t._capa + 1) % capas.length;
-    capas[t._capa].classList.add("is-activa");
-  }, CAMBIO_IMAGEN_MS);
 
   medir();
   window.addEventListener("resize", medir);
@@ -842,30 +845,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* #########################################################################
-   6. SONIDO DE LOS VÍDEOS
+   6. VÍDEOS: PAUSA Y SONIDO
+   [Pausa] / [Reproducir] para o sigue el vídeo (también al hacer clic en él).
    Los navegadores no dejan que un vídeo suene solo al cargar la página,
-   así que empiezan en silencio y el botón [Activar sonido] lo enciende.
+   así que empiezan en silencio y [Activar sonido] lo enciende.
    Si se activa el sonido de un vídeo, los demás se silencian.
    ######################################################################### */
 (function () {
-  const botones = [...document.querySelectorAll(".sonido")];
-  const pintar = (b, v) => {
-    b.textContent = v.muted ? "[Activar sonido]" : "[Silenciar]";
-    b.setAttribute("aria-pressed", String(!v.muted));
+  const videos = [...document.querySelectorAll(".media > video")];
+  const caja = (v) => v.parentElement;
+  const pintar = (v) => {
+    const p = caja(v).querySelector(".pausa");
+    const s = caja(v).querySelector(".sonido");
+    if (p) p.textContent = v.paused ? "[Reproducir]" : "[Pausa]";
+    if (s) {
+      s.textContent = v.muted ? "[Activar sonido]" : "[Silenciar]";
+      s.setAttribute("aria-pressed", String(!v.muted));
+    }
   };
-  botones.forEach((b) => {
-    const v = b.parentElement.querySelector("video");
-    b.addEventListener("click", () => {
+  const alternarPausa = (v) => { if (v.paused) v.play(); else v.pause(); };
+
+  videos.forEach((v) => {
+    v.addEventListener("play", () => pintar(v));
+    v.addEventListener("pause", () => pintar(v));
+    v.addEventListener("click", () => alternarPausa(v));
+    const p = caja(v).querySelector(".pausa");
+    if (p) p.addEventListener("click", () => alternarPausa(v));
+    const s = caja(v).querySelector(".sonido");
+    if (s) s.addEventListener("click", () => {
       const activar = v.muted;
-      botones.forEach((o) => {
-        const ov = o.parentElement.querySelector("video");
-        ov.muted = true;
-        pintar(o, ov);
-      });
+      videos.forEach((o) => { o.muted = true; pintar(o); });
       v.muted = !activar;
       if (activar) { v.currentTime = 0; v.play(); }
-      pintar(b, v);
+      pintar(v);
     });
+    pintar(v);
   });
 })();
 
