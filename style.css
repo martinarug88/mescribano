@@ -693,6 +693,10 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   }
   .hero > .abajo, .trama-seccion > .abajo, .experiencia > .abajo, .contacto-intro > .abajo, .escribeme > .abajo { margin-top: auto; }
 
+  /* Títulos: un poco más de interlineado para que el «¿» de la primera
+     línea no toque las letras de la segunda (¿Ideas en mente?, ¿Construimos…?) */
+  .titulo { line-height: 1.06; }
+
   /* --- INICIO --- */
   .hero { padding-top: 37px; padding-bottom: 46px; }
   .hero-abajo { margin-top: auto; row-gap: 0; }
@@ -714,7 +718,7 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .trama { grid-template-columns: repeat(3, var(--celda)); top: -6px; }
   .trama .rombo:nth-child(n+10) { display: none; }
   /* trama en espejo: pegada a la izquierda, el lado derecho libre para el pulgar */
-  .trama { left: 0; right: auto; }
+  .trama { left: var(--m); right: auto; } /* alineada con el texto */
   /* en móvil, deslizar arriba/abajo sobre un rombo hace scroll de la página;
      solo se arrastran moviéndolos hacia los lados */
   [data-arrastrable] { touch-action: pan-y; }
