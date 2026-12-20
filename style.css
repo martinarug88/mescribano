@@ -713,6 +713,11 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
   .trama-seccion { --celda: 28.4vw; padding-top: calc(var(--celda) * 3.81 + 96px); }
   .trama { grid-template-columns: repeat(3, var(--celda)); top: -6px; }
   .trama .rombo:nth-child(n+10) { display: none; }
+  /* trama en espejo: pegada a la izquierda, el lado derecho libre para el pulgar */
+  .trama { left: 0; right: auto; }
+  /* en móvil, deslizar arriba/abajo sobre un rombo hace scroll de la página;
+     solo se arrastran moviéndolos hacia los lados */
+  [data-arrastrable] { touch-action: pan-y; }
   .cierre { margin-top: auto; }
   .cierre-col .texto { margin-top: 20px; }
   .cierre-col .btn { margin-top: 22px; }
@@ -742,9 +747,12 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
 
   /* --- CONTACTO --- */
   .contacto-intro { padding-top: 37px; padding-bottom: 31px; }
+  /* escalera en espejo: la fila de 3 pegada al margen izquierdo y el lado
+     derecho libre, para que al hacer scroll con el pulgar no arrastres un rombo */
   .escalera-inv {
     --celda: 27.4vw;
-    margin: 30px 0 0 auto;
+    margin: 30px auto 0 0;
+    direction: rtl;
     grid-template-columns: repeat(3, var(--celda));
     grid-auto-rows: calc(var(--celda) * 1.15);
   }

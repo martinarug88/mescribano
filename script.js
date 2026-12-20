@@ -200,21 +200,34 @@ let zArrastre = 10;
 function hacerArrastrable(el) {
   let inicioX, inicioY, baseX = 0, baseY = 0, id = null;
 
+  // Con el dedo, el rombo no se mueve hasta saber hacia dónde va el gesto:
+  // si es hacia arriba/abajo se deja hacer scroll a la página; si es hacia
+  // los lados, se arrastra. Con ratón se arrastra en cuanto lo pulsas.
+  let decidido = false;
+  const empezar = () => {
+    decidido = true;
+    try { el.setPointerCapture(id); } catch (_) {}
+    zArrastre = Math.min(zArrastre + 1, 40);
+    el.style.zIndex = zArrastre;
+    el.classList.add("is-arrastrando");
+  };
   el.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
-    e.preventDefault();
     id = e.pointerId;
-    el.setPointerCapture(id);
     inicioX = e.clientX;
     inicioY = e.clientY;
     baseX = parseFloat(el.dataset.x || 0);
     baseY = parseFloat(el.dataset.y || 0);
-    zArrastre = Math.min(zArrastre + 1, 40);
-    el.style.zIndex = zArrastre;
-    el.classList.add("is-arrastrando");
+    decidido = false;
+    if (e.pointerType !== "touch") { e.preventDefault(); empezar(); }
   });
   el.addEventListener("pointermove", (e) => {
     if (e.pointerId !== id) return;
+    if (!decidido) {
+      const dx = Math.abs(e.clientX - inicioX), dy = Math.abs(e.clientY - inicioY);
+      if (dy > 6 && dy >= dx) { id = null; return; } // scroll: el rombo se queda quieto
+      if (dx > 6) empezar(); else return;
+    }
     const x = baseX + e.clientX - inicioX;
     const y = baseY + e.clientY - inicioY;
     el.dataset.x = x;
@@ -224,6 +237,7 @@ function hacerArrastrable(el) {
   const soltar = (e) => {
     if (e.pointerId !== id) return;
     id = null;
+    decidido = false;
     el.classList.remove("is-arrastrando");
   };
   el.addEventListener("pointerup", soltar);
