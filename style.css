@@ -314,6 +314,8 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
 .btn--form { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-size: var(--t-texto); cursor: pointer; margin-top: 14px; }
 .campo-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .btn--form:disabled { opacity: 0.5; cursor: wait; }
+/* «Enviar mensaje»: se subraya al pasar el ratón, como los demás botones */
+.btn--form:hover .btn-label, .btn--form:focus-visible .btn-label { text-decoration-line: underline; text-decoration-color: currentColor; }
 .formulario-aviso { margin-top: 12px; min-height: 1.2em; opacity: 0.75; }
 .escribeme .pie { margin-top: 80px; }
 
@@ -677,8 +679,17 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
 
   /* --- Secciones que ocupan una pantalla entera (lo de dentro, repartido) --- */
   .hero, .proyectos, .trama-seccion, .version, .experiencia, .habilidades, .contacto-intro, .escribeme {
-    min-height: calc(100vh - var(--cab)); min-height: calc(100svh - var(--cab));
     display: flex; flex-direction: column;
+  }
+  /* la primera pantalla de cada página se mide con las barras del navegador
+     a la vista (svh); las de más abajo, con las barras escondidas (lvh),
+     que es como está la pantalla al bajar en el iPhone: así el negro llega
+     hasta abajo del todo */
+  .hero, .version, .contacto-intro {
+    min-height: calc(100vh - var(--cab)); min-height: calc(100svh - var(--cab));
+  }
+  .proyectos, .trama-seccion, .experiencia, .habilidades, .escribeme {
+    min-height: calc(100vh - var(--cab)); min-height: calc(100lvh - var(--cab));
   }
   .hero > .abajo, .trama-seccion > .abajo, .experiencia > .abajo, .contacto-intro > .abajo, .escribeme > .abajo { margin-top: auto; }
 
@@ -736,6 +747,9 @@ html.js [data-revela].is-revelado .w > span { transform: none; transition: none;
     grid-auto-rows: calc(var(--celda) * 1.15);
   }
   .escalera-inv > :nth-child(4n + 1) { display: none; }
+  /* la última fila de rombos sobresale de su caja: se le deja sitio para que
+     nunca pise el texto de debajo */
+  .escalera-inv { margin-bottom: calc(var(--celda) * 0.12 + 32px); }
   .contacto-textos { margin-top: 40px; }
   .contacto-col3 .texto + .texto { margin-top: 0; }
   .contacto-col4 { margin-top: 16px; }
