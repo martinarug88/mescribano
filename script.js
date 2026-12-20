@@ -85,6 +85,9 @@ const dosCifras = (n) => String(n).padStart(2, "0");
     let ultimo = null;
     while (recorrer.nextNode()) if (recorrer.currentNode.nodeValue.trim()) ultimo = recorrer.currentNode;
     if (!ultimo) return;
+    // solo en párrafos de verdad: en textos cortos (como los nombres bajo las
+    // fotos) no hace falta y no dejaría partir la línea
+    if (p.textContent.trim().split(/\s+/).length < 6) return;
     const t = ultimo.nodeValue.replace(/\s+$/, "");
     const i = t.lastIndexOf(" ");
     if (i > 0 && t.length - i < 25) ultimo.nodeValue = t.slice(0, i) + "\u00A0" + t.slice(i + 1);
@@ -104,6 +107,15 @@ function iniciarRevelado() {
     const nodos = [];
     while (recorrer.nextNode()) if (recorrer.currentNode.nodeValue.trim()) nodos.push(recorrer.currentNode);
     nodos.forEach((n) => {
+      // si el texto está suelto dentro de una rejilla o fila (p. ej. las listas de
+      // habilidades), primero se mete en su propio span para que las palabras no
+      // se conviertan en celdas separadas y se monten unas sobre otras
+      const disp = getComputedStyle(n.parentElement).display;
+      if (/grid|flex/.test(disp)) {
+        const caja = document.createElement("span");
+        n.parentNode.replaceChild(caja, n);
+        caja.appendChild(n);
+      }
       const trozo = document.createDocumentFragment();
       n.nodeValue.split(/([ \t\n\r]+)/).forEach((t) => {
         if (!t) return;
